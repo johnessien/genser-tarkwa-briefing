@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GP Tarkwa site-visit briefing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a site manager briefing his own team and management. Direct, practical, proud. Short sentences.
+   IDEA: the walk from the mine gate to the turbine yard: every slide is something you clear before you go in.
+   PICTURE: our own photos and clips of the site, a top-down site map with layers, live 3D of both units and the lift.
+   COLOUR and TYPE: SteelCore navy and teal on white and deep navy; hi-vis orange only for hazards and holds. Archivo + IBM Plex Sans.
+   LAYOUT: horizontal deck; one idea per slide; every slide has a picture or a working tool; ends with Thank you. */
+:root{color-scheme:light;--navy:#0f2a3d;--deep:#0a1b27;--navy2:#174560;--teal:#13a696;--teal2:#0b7f73;--mint:#e3f4f0;--ink:#13283a;--mute:#5a6d7b;--line:#dbe4e8;--paper:#f5f7f6;--hv:#f2552c;--hvbg:#fff1ec;--sand:#d9cfb8}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--deep);color:var(--ink);font:16px/1.5 "IBM Plex Sans",system-ui,sans-serif;overflow:hidden}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;margin:0;text-wrap:balance;color:var(--navy)}
+h1{font-size:clamp(44px,7vw,96px);line-height:.95;letter-spacing:-.025em;font-weight:800}
+h2{font-size:clamp(28px,3.3vw,44px);line-height:1.05;letter-spacing:-.015em;font-weight:800;margin-bottom:8px}
+h3{font-size:18px;line-height:1.2;font-weight:700;margin-bottom:6px}
+p{margin:6px 0}
+.deck{display:flex;height:100vh;height:100dvh;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;height:100%;scroll-snap-align:start;overflow-y:auto;position:relative;background:var(--paper);padding:clamp(20px,4.5vh,48px) max(5vw,18px) 96px}
+.dark{background:radial-gradient(120% 90% at 85% 0%,#17506a 0,var(--navy) 50%,var(--deep) 100%);color:#d5e4eb}
+.dark h1,.dark h2,.dark h3{color:#fff}
+.in{max-width:1240px;margin:0 auto;position:relative}
+.kick{display:flex;align-items:center;gap:10px;color:var(--teal2);font-weight:600;font-size:14px;margin-bottom:10px}
+.dark .kick{color:#7fe0d2}
+.kick b{background:var(--teal);color:#fff;border-radius:6px;padding:2px 8px;font-size:13px}
+.lead{font-size:clamp(17px,1.5vw,19px);color:var(--mute);max-width:780px;margin:2px 0 18px}
+.dark .lead{color:#b4c9d3}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:22px;align-items:start}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.card p,.card li{font-size:15px;color:#3d5261}
+.card ul{margin:6px 0;padding-left:18px}.card li{margin:4px 0}
+.dark .card{background:#ffffff0f;border-color:#ffffff24}.dark .card p,.dark .card li{color:#c9dae2}
+.hold{background:var(--hvbg);border:1px solid #f6c3b2;border-left:5px solid var(--hv);border-radius:10px;padding:12px 16px;font-size:15px;color:#5a2a1c;margin-top:14px}
+.good{background:var(--mint);border:1px solid #b6e2d9;border-left:5px solid var(--teal);border-radius:10px;padding:12px 16px;font-size:15px;color:#164c45;margin-top:14px}
+.dark .hold{background:#f2552c22;color:#ffd9cc;border-color:#f2552c66}
+.tag{display:inline-block;font-size:13px;font-weight:600;border-radius:99px;padding:2px 10px;background:var(--mint);color:var(--teal2);white-space:nowrap}
+.tag.hv{background:var(--hvbg);color:#b23a17}.tag.nv{background:#e6eef3;color:var(--navy2)}
+.big{font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(30px,3.4vw,46px);line-height:1;color:var(--navy)}
+.dark .big{color:#fff}
+.small{font-size:13px;color:var(--mute)}.dark .small{color:#9fb6c1}
+button{font:600 15px "IBM Plex Sans",sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--navy);cursor:pointer;transition:background .2s,color .2s,transform .15s}
+button:active{transform:scale(.98)}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.dark button{background:#ffffff14;color:#fff;border-color:#ffffff33}.dark button[aria-pressed=true]{background:var(--teal);border-color:var(--teal)}
+input,select{font:16px "IBM Plex Sans",sans-serif;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:#fff;color:var(--ink)}
+input[type=range]{padding:0;border:0;background:none;accent-color:var(--teal);width:100%}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+/* reveal on enter */
+.rv{opacity:0;transform:translateY(14px)}
+.seen .rv{animation:up .6s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--d,0)*90ms)}
+@keyframes up{to{opacity:1;transform:none}}
+/* nav */
+.nav{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;padding:10px max(3vw,12px);background:linear-gradient(transparent,#0a1b27d9 45%);z-index:9;pointer-events:none}
+.nav>*{pointer-events:auto}
+.nav button{background:#ffffffee;border:0;min-width:44px;padding:0 12px}
+.dots{display:flex;gap:5px;flex:1;justify-content:center;flex-wrap:wrap}
+.dots a{width:9px;height:9px;border-radius:99px;background:#ffffff66;display:block;transition:width .3s}
+.dots a.on{background:var(--teal);width:26px}
+.count{color:#fff;font-weight:600;font-size:14px;min-width:58px;text-align:right}
+#intBtn{font-size:13px}#intBtn[aria-pressed=true]{background:var(--hv);color:#fff}
+.slide.internal{display:none}body.internal .slide.internal{display:block}
+.intband{background:var(--hv);color:#fff;font-weight:700;border-radius:8px;padding:6px 12px;display:inline-block;margin-bottom:10px}
+/* title */
+.photo-bg{position:absolute;inset:0;overflow:hidden}
+.photo-bg img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 14s ease-out}
+.seen .photo-bg img{transform:scale(1)}
+.photo-bg:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0a1b27f2 0,#0a1b27c4 42%,#0a1b2733 75%),linear-gradient(0deg,#0a1b27e6,transparent 45%)}
+.title{position:relative;min-height:calc(100% - 20px);display:flex;flex-direction:column;justify-content:space-between;gap:30px}
+.logo{background:#fff;border-radius:12px;padding:9px 14px;display:inline-flex;align-self:flex-start}.logo img{height:40px;display:block}
+.tfacts{display:flex;flex-wrap:wrap;gap:28px;color:#cfe0e7;font-size:15px}
+.tfacts b{display:block;font:800 26px Archivo;color:#fff}
+/* team */
+.teamph{border-radius:16px;overflow:hidden;position:relative;aspect-ratio:4/3;background:#123}
+.teamph img{width:100%;height:100%;object-fit:cover}
+.ticks{list-style:none;padding:0;margin:14px 0}
+.ticks li{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #ffffff22;font-size:16px}
+.ticks i{flex:none;width:30px;height:30px;border-radius:50%;background:var(--teal);display:grid;place-items:center;font-style:normal;font-weight:700;color:#fff;font-size:14px}
+/* timeline */
+.tl{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:8px 0 4px}
+.tl svg{position:absolute;left:0;top:0;width:100%;height:46px;pointer-events:none}
+.tl button{all:unset;cursor:pointer;position:relative;display:block;padding-right:6px}
+.tl .dot{width:46px;height:46px;border-radius:50%;background:#fff;border:3px solid var(--line);display:grid;place-items:center;font:800 16px Archivo;color:var(--navy);transition:.25s}
+.tl .hv .dot{border-color:var(--hv);color:var(--hv)}
+.tl button.on .dot{background:var(--navy);border-color:var(--navy);color:#fff;transform:scale(1.1)}
+.tl button:focus-visible .dot{outline:3px solid var(--teal);outline-offset:2px}
+.tl b{display:block;font:700 15px Archivo;margin-top:8px;color:var(--navy)}
+.tl small{display:block;font-size:13px;color:var(--mute)}
+.lesson{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.lesson .card{animation:up .45s both}
+.lesson .card:nth-child(2){animation-delay:.08s}.lesson .card:nth-child(3){animation-delay:.16s}
+.lesson .card h3{font:600 14px "IBM Plex Sans";color:var(--mute)}
+.lesson .card p{font-size:17px;color:var(--ink)}
+.lesson .card:nth-child(1){border-top:4px solid var(--hv)}.lesson .card:nth-child(2){border-top:4px solid #d8921a}.lesson .card:nth-child(3){border-top:4px solid var(--teal)}
+/* gallery */
+.gal{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px}
+.gal .thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-content:start}
+.ph{all:unset;cursor:pointer;position:relative;border-radius:12px;overflow:hidden;display:block;background:#cfd8dc;aspect-ratio:4/3}
+.ph img,.ph video{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.ph:hover img{transform:scale(1.05)}
+.ph span{position:absolute;left:0;right:0;bottom:0;padding:18px 10px 8px;font-size:13px;color:#fff;background:linear-gradient(transparent,#000a);line-height:1.25}
+.ph.main{aspect-ratio:16/10}
+.ph.main span{font-size:15px;padding:30px 14px 12px}
+.ph:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.play{position:absolute;top:8px;right:8px;background:#0a1b27cc;color:#fff;border-radius:99px;font-size:12px;padding:2px 8px}
+.lb{position:fixed;inset:0;background:#05101af2;z-index:20;display:none;place-items:center;padding:20px}
+.lb.on{display:grid}
+.lb figure{margin:0;max-width:min(1200px,94vw);text-align:center}
+.lb img,.lb video{max-width:100%;max-height:78vh;border-radius:10px}
+.lb figcaption{color:#dce9ee;margin-top:10px;font-size:16px}
+.lb button{position:absolute;top:16px;right:16px}
+/* countdown */
+.cdwrap{position:relative;margin-top:8px}
+.cdline{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
+.cdi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;position:relative}
+.cdi .n{font:800 28px Archivo;color:var(--navy);line-height:1}
+.cdi .u{font-size:12px;color:var(--mute)}
+.cdi .d{font-size:13px;font-weight:600;color:var(--teal2);margin-top:6px;white-space:nowrap}
+.cdi h3{font-size:15px;margin:6px 0 2px}
+.cdi p{font-size:13px;color:#4a5d6b;margin:0}
+.cdi.key{border:2px solid var(--hv)}.cdi.key .n{color:var(--hv)}
+.cdi.past{background:#fff6f3}.cdi.past .d{color:var(--hv)}
+.cdbar{height:6px;background:#e3eaed;border-radius:9px;margin:14px 0 10px;overflow:hidden}
+.cdbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--navy2));transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+/* map */
+.mapbox{position:relative;background:#e9eee9;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.mapbox svg{display:block;width:100%;height:auto}
+.zone{cursor:pointer;transition:opacity .3s}
+.layer{transition:opacity .45s}
+.layer.off{opacity:0;pointer-events:none}
+/* access cards */
+.flip{all:unset;cursor:pointer;display:block;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;position:relative;overflow:hidden;min-height:180px;transition:box-shadow .2s,border-color .2s}
+.flip:hover{border-color:#9fd6cc;box-shadow:0 10px 30px #0f2a3d14}
+.flip .ic{width:52px;height:52px;border-radius:12px;background:var(--navy);display:grid;place-items:center;margin-bottom:10px}
+.flip .ic svg{width:30px;height:30px}
+.flip .more{max-height:0;overflow:hidden;transition:max-height .5s ease;font-size:15px;color:#3d5261}
+.flip.open .more{max-height:300px}
+.flip .hint{font-size:13px;color:var(--teal2);font-weight:600;margin-top:6px}
+.flip.open .hint{display:none}
+/* kit */
+.kit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.kit button{height:auto;min-height:118px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px;text-align:center;font-weight:600;font-size:14px;line-height:1.2}
+.kit button svg{width:46px;height:46px;transition:transform .3s}
+.kit button:hover svg{transform:translateY(-3px) rotate(-4deg)}
+.kit button small{font-weight:500;color:var(--mute);font-size:12px}
+.kit button[aria-pressed=true] small{color:#bfe}
+/* prestart */
+.vt{display:flex;flex-wrap:wrap;gap:6px}
+.pl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px}
+.pl button{all:unset;cursor:pointer;display:flex;gap:10px;align-items:center;min-height:40px;font-size:14px;border-bottom:1px dashed var(--line);padding:2px 0}
+.pl button i{flex:none;width:26px;height:26px;border-radius:7px;border:2px solid #b9c8cf;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:14px;color:#fff;transition:.2s}
+.pl button.ok i{background:var(--teal);border-color:var(--teal)}
+.pl button.x i{background:var(--hv);border-color:var(--hv)}
+.pl button:focus-visible{outline:3px solid var(--teal)}
+.pl h4{grid-column:1/-1;margin:10px 0 2px;font:700 14px Archivo;color:var(--navy)}
+.status{border-radius:12px;padding:14px 16px;font-weight:600;transition:background .3s}
+.status.go{background:var(--mint);color:#11564d}.status.stop{background:var(--hv);color:#fff}.status.wait{background:#fff6dd;color:#6b4c00}.status.idle{background:#eef2f4;color:var(--mute)}
+/* stage */
+.stage{position:relative;height:min(60vh,580px);min-height:340px;border-radius:16px;overflow:hidden;background:radial-gradient(90% 90% at 50% 15%,#2a5d76,#0b1e2b);border:1px solid #ffffff22}
+.stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important;touch-action:none;display:block}
+.stage .hud{position:absolute;left:12px;top:12px;right:12px;display:flex;flex-wrap:wrap;gap:6px;z-index:3;pointer-events:none}
+.stage .hud>*{pointer-events:auto}
+.stage .hint{position:absolute;right:12px;bottom:10px;font-size:12px;color:#9fb6c1;z-index:3}
+.stage .cap{position:absolute;left:12px;bottom:12px;max-width:min(560px,82%);background:#0a1b27e8;border:1px solid #ffffff22;border-radius:10px;padding:10px 14px;color:#e8f2f5;font-size:15px;z-index:3}
+.stage .cap b{color:#7fe0d2}
+.marks{position:absolute;inset:0;z-index:2;pointer-events:none}
+.mk{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;width:30px;height:30px;min-height:0;padding:0;border-radius:50%;background:#fff;color:var(--navy);font:800 13px Archivo;border:2px solid var(--navy);box-shadow:0 2px 10px #0006}
+.mk.on{background:var(--hv);color:#fff;border-color:#fff}
+.mk.core{width:auto;padding:0 10px;border-radius:99px;background:var(--teal);color:#fff;border-color:#fff}
+.nogl{position:absolute;inset:0;display:grid;place-items:center;color:#cfe;text-align:center;padding:20px}
+.side{display:flex;flex-direction:column;gap:12px}
+.plist{display:flex;flex-direction:column;gap:5px;max-height:290px;overflow:auto;padding-right:4px}
+.plist button{text-align:left;display:flex;gap:10px;align-items:center;font-weight:500;font-size:14px;min-height:40px}
+.plist button i{font-style:normal;width:24px;height:24px;border-radius:6px;background:#ffffff22;display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
+.plist button.on i{background:var(--hv)}
+.plist button.core i{background:var(--teal)}
+/* electrical */
+.esteps{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.esteps button{min-width:44px;padding:0 12px}
+/* org */
+.net{position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.net svg{display:block;width:100%;height:auto}
+.node{cursor:pointer}
+.node rect{transition:fill .25s,stroke .25s}
+.edge{transition:stroke .25s,opacity .25s,stroke-width .25s}
+@keyframes flow{to{stroke-dashoffset:-24}}
+.edge.on{stroke:var(--teal);stroke-width:3;stroke-dasharray:8 4;animation:flow .8s linear infinite;opacity:1}
+.rhythm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.rhythm div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px}
+.rhythm b{display:block;font:800 20px Archivo;color:var(--navy)}
+/* radio */
+.chs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.chs button{height:auto;min-height:92px;text-align:left;padding:12px;display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.chs button b{font:800 22px Archivo}
+.chs button small{font-weight:500;font-size:13px;opacity:.85}
+.who{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.who span{border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:14px;background:#fff;transition:.3s;opacity:.4}
+.who span.on{opacity:1;background:var(--navy);color:#fff;border-color:var(--navy);transform:translateY(-2px)}
+.zones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+/* welfare */
+.day{position:relative;margin:12px 0 4px}
+.dayline{position:relative;height:56px;border-radius:12px;background:linear-gradient(90deg,#1d3b52,#f6c86a 25%,#ffe9a8 50%,#f6b25a 78%,#1d3b52);overflow:hidden}
+.dayline button{all:unset;position:absolute;top:8px;transform:translateX(-50%);cursor:pointer;width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;font:700 11px Archivo;color:var(--navy);box-shadow:0 2px 8px #0003}
+.dayline button.on{background:var(--navy);color:#fff}
+.dayline button:focus-visible{outline:3px solid var(--teal)}
+.sun{position:absolute;top:-4px;width:12px;height:64px;background:#ffffff88;border-radius:9px;left:0;transition:left .6s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.ladder{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.ladder div{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:10px;background:#f0f4f5;font-size:14px;transition:.3s}
+.ladder div.on{background:var(--navy);color:#fff;transform:translateX(6px)}
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.steps3 div{border-radius:10px;padding:10px;font-size:14px;background:#f0f4f5}
+.steps3 div.done{background:var(--mint)}
+/* plans */
+.docs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.docs button{height:auto;min-height:78px;text-align:left;padding:9px 11px;display:flex;flex-direction:column;gap:4px;align-items:flex-start;font-weight:600;font-size:15px;line-height:1.2}
+.docs button small{font-weight:500;color:var(--mute);font-size:12px}
+.docs button[aria-pressed=true] small{color:#bfe}
+.docs button .tag{font-size:11px}
+/* programme */
+.gantt{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.gantt .r{display:grid;grid-template-columns:130px minmax(0,1fr);gap:10px;align-items:center;font-size:14px}
+.gantt .bar{position:relative;height:30px;background:#e8eef1;border-radius:6px}
+.gantt .bar i{position:absolute;top:0;bottom:0;border-radius:6px;display:flex;align-items:center;padding-left:8px;color:#fff;font-size:13px;font-style:normal;white-space:nowrap;overflow:hidden;transform-origin:left;transform:scaleX(0);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.seen .gantt .bar i{transform:scaleX(1)}
+.gantt .tgt{position:absolute;top:-6px;bottom:-6px;border-left:2px dashed var(--hv)}
+/* scope */
+.wp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.wp div{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:15px}
+.wp b{font-family:Archivo;color:var(--navy);min-width:52px}
+.wp .tag{margin-left:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td{font-weight:700;border-top:2px solid var(--navy)}
+.diff td{border-color:#ffffff22;color:#d3e2e9;font-size:14px}.diff th{color:#8fb0bd;border-color:#ffffff33}
+.thanks{display:grid;place-items:center;text-align:center;min-height:calc(100% - 40px);position:relative}
+.thanks h1{font-size:clamp(60px,10vw,140px)}
+@media(max-width:900px){.split,.gal{grid-template-columns:minmax(0,1fr)}.cdline{grid-template-columns:repeat(2,minmax(0,1fr))}.kit,.docs{grid-template-columns:repeat(3,minmax(0,1fr))}.g3,.lesson,.zones{grid-template-columns:minmax(0,1fr)}.chs{grid-template-columns:repeat(3,minmax(0,1fr))}.rhythm{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.g2,.pl,.wp,.steps3{grid-template-columns:minmax(0,1fr)}.kit,.docs,.chs{grid-template-columns:repeat(2,minmax(0,1fr))}.tl b{font-size:12px}.tl small{display:none}.tl .dot{width:36px;height:36px}.gantt .r{grid-template-columns:84px minmax(0,1fr)}.stage{height:58vh}.count,.dots{display:none}.nav{justify-content:space-between}.gal .thumbs{grid-template-columns:repeat(2,minmax(0,1fr))}.stage .hint{display:none}.stage .cap{font-size:13px;padding:8px 10px;max-width:calc(100% - 24px)}.tfacts b{font-size:20px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style></head><body>
+<main class="deck" id="deck">
+
+<!-- 1 TITLE -->
+<section class="slide dark" id="s-title" data-t="Title">
+ <div class="photo-bg"><img src="assets/plant.jpg" alt=""></div>
+ <div class="in title">
+  <span class="logo rv"><img alt="SteelCore Technologies" src="assets/logo.jpg"></span>
+  <div>
+   <div class="kick rv" style="--d:1"><b>GENSER</b> GP Tarkwa plant relocation</div>
+   <h1 class="rv" style="--d:2">Site visit recap</h1>
+   <p class="lead rv" style="--d:3;font-size:clamp(19px,2vw,24px);color:#dce9ee;max-width:620px;margin-top:14px">What we learned at Tarkwa, and how we go in next time.</p>
+  </div>
+  <div class="tfacts rv" style="--d:4"><div><b>6 units</b>98.55 MW plant</div><div><b>0.75 km</b>old site to new site</div><div><b>Prepared for</b>GENSER Energy</div></div>
+ </div>
+</section>
+
+<!-- 2 TEAM -->
+<section class="slide dark" id="s-team" data-t="The visit"><div class="in">
+ <div class="split" style="align-items:center">
+  <div class="teamph rv"><img src="assets/team.jpg" alt="The SteelCore visit team at Tarkwa in PPE"></div>
+  <div>
+   <div class="kick rv" style="--d:1"><b>3 Dec 2026</b> Gold Fields Tarkwa</div>
+   <h2 class="rv" style="--d:2">We walked both sites with GENSER</h2>
+   <ul class="ticks">
+    <li class="rv" style="--d:3"><i>1</i><span>Saw all six running units, their auxiliaries, the gas tanks and the containers at the old plant.</span></li>
+    <li class="rv" style="--d:4"><i>2</i><span>Saw the new platform: plinths cast, civil works reported at about 90%.</span></li>
+    <li class="rv" style="--d:5"><i>3</i><span>Learned the mine's rules first-hand, and built every one of them into our plan.</span></li>
+   </ul>
+   <p class="small rv" style="--d:6">This deck: what we saw, what we learned, and how we will deliver.</p>
+  </div>
+ </div>
+</div></section>
+
+<!-- 3 WHAT HAPPENED -->
+<section class="slide" id="s-happened" data-t="What happened"><div class="in">
+ <div class="kick"><b>1</b> What happened</div>
+ <h2>Five lessons from the visit, built into our plan</h2>
+ <p class="lead">Tap each moment.</p>
+ <div class="tl" id="tl"><svg viewBox="0 0 1000 46" preserveAspectRatio="none"><line x1="20" y1="23" x2="980" y2="23" stroke="#dbe4e8" stroke-width="4"/><line id="tlfill" x1="20" y1="23" x2="20" y2="23" stroke="#0f2a3d" stroke-width="4" style="transition:all .5s"/></svg></div>
+ <div class="lesson" id="lesson"></div>
+</div></section>
+
+<!-- 4 WHAT WE SAW -->
+<section class="slide" id="s-saw" data-t="What we saw"><div class="in">
+ <div class="kick"><b>2</b> What we saw</div>
+ <h2>The new platform is close to ready. The old plant is running and crowded.</h2>
+ <p class="lead">Our own photos and clips from the visit. Tap any picture to enlarge it.</p>
+ <div class="gal">
+  <button class="ph main" data-v="assets/foundations.mp4" data-c="New site: plinths cast for the six units. Civil works reported at about 90%."><video src="assets/foundations.mp4" poster="assets/foundations.jpg" muted loop playsinline preload="none"></video><span>New site: plinths cast, civil works about 90%</span><em class="play">clip</em></button>
+  <div class="thumbs">
+   <button class="ph" data-i="assets/units.jpg" data-c="Old site: running units behind the fence. Filter houses, stacks and stored parts under tarps."><img src="assets/units.jpg" alt="" loading="lazy"><span>Running units, old site</span></button>
+   <button class="ph" data-i="assets/stack.jpg" data-c="Exhaust stack in banded sections. It comes off in pieces before the package moves."><img src="assets/stack.jpg" alt="" loading="lazy"><span>Exhaust stack</span></button>
+   <button class="ph" data-i="assets/generator.jpg" data-c="Generator inside the enclosure, seen through an access panel. It stays on the skid with the turbine and gearbox."><img src="assets/generator.jpg" alt="" loading="lazy"><span>Generator in its enclosure</span></button>
+   <button class="ph" data-i="assets/gastank.jpg" data-c="Holding tank and gas pipework. Hazardous area: no phones, intrinsically safe radios only."><img src="assets/gastank.jpg" alt="" loading="lazy"><span>Gas tank area</span></button>
+   <button class="ph" data-i="assets/containers.jpg" data-c="Containers and e-houses on the old site. 13 containers are in the relocation list."><img src="assets/containers.jpg" alt="" loading="lazy"><span>Containers and e-houses</span></button>
+   <button class="ph" data-v="assets/earthworks.mp4" data-c="Earthworks and cut slope at the new platform."><img src="assets/earthworks.jpg" alt="" loading="lazy"><span>New site earthworks</span><em class="play">clip</em></button>
+  </div>
+ </div>
+</div></section>
+
+<!-- 5 PLAN BACK FROM THE GATE -->
+<section class="slide" id="s-gate" data-t="Plan from the gate"><div class="in">
+ <div class="kick"><b>3</b> Mobilisation</div>
+ <h2>Plan backwards from the day we arrive</h2>
+ <p class="lead">Nothing reaches the mine later than 3 working days before it is needed. Pick the arrival day and every deadline moves with it. Counts are working days, Monday to Friday.</p>
+ <div class="row"><label for="mobDate"><b>Arrival and induction day</b></label><input type="date" id="mobDate"><span class="small">Not fixed yet. Default from Master Programme v2.</span></div>
+ <div class="cdbar"><i id="cdbar"></i></div>
+ <p id="cdnote" style="margin:0 0 10px;font-weight:600"></p>
+ <div class="cdline" id="cd"></div>
+</div></section>
+
+<!-- 6 SITE MAP -->
+<section class="slide" id="s-map" data-t="Site map"><div class="in">
+ <div class="kick"><b>4</b> Site rules on the map</div>
+ <h2>Why the drone matters, and where phones are banned</h2>
+ <div class="row" style="margin:4px 0 12px" id="mapBtns">
+  <button data-l="ground" aria-pressed="true">From the ground</button>
+  <button data-l="drone" aria-pressed="false">From the drone</button>
+  <button data-l="phones" aria-pressed="false">Phone-free and gas zones</button>
+  <button data-l="cranes" aria-pressed="false">Crane positions</button>
+ </div>
+ <div class="split">
+  <div class="mapbox"><svg id="map" viewBox="0 0 1000 560" role="img" aria-label="Top-down sketch of the old site, route and new site"></svg></div>
+  <div class="card" id="mapInfo" style="min-height:200px"></div>
+ </div>
+ <p class="small" style="margin-top:8px">Sketch, not to scale. Positions to be confirmed by survey.</p>
+</div></section>
+
+<!-- 7 ACCESS -->
+<section class="slide" id="s-access" data-t="Access rules"><div class="in">
+ <div class="kick"><b>5</b> Getting kit through the gate</div>
+ <h2>Mine rules decide what equipment we bring</h2>
+ <p class="lead">Tap a rule for what it means for us.</p>
+ <div class="g3" id="access"></div>
+</div></section>
+
+<!-- 8 KIT -->
+<section class="slide" id="s-kit" data-t="PPE"><div class="in">
+ <div class="kick"><b>6</b> Personal protective equipment</div>
+ <h2>Every worker: one set in use and one spare</h2>
+ <div class="split">
+  <div>
+   <div class="kit" id="kit"></div>
+   <div class="row" style="margin-top:14px"><label for="crew"><b>Crew size</b></label><input type="range" id="crew" min="10" max="25" value="15" style="max-width:240px"><b class="big" id="crewN" style="font-size:30px">15</b><span class="small">people</span></div>
+  </div>
+  <div class="card" id="kitD" style="min-height:240px"></div>
+ </div>
+</div></section>
+
+<!-- 9 PRE-START -->
+<section class="slide" id="s-pre" data-t="Pre-start"><div class="in">
+ <div class="kick"><b>7</b> Vehicles and plant</div>
+ <h2>Minimum fleet: 2 light vehicles and 1 crew van. Every one passes a pre-start.</h2>
+ <p class="lead">Our pre-start follows the AMS-format checklist we already use. Tap an item once for OK and twice for a defect, and watch the verdict change.</p>
+ <div class="split">
+  <div class="card">
+   <div class="vt" id="vt"></div>
+   <div class="pl" id="pl" style="margin-top:10px"></div>
+  </div>
+  <div class="side">
+   <div class="status idle" id="vst"></div>
+   <div class="card"><h3>Hazard A</h3><p>Any defect: do not start, tag out of service, call the Site Lead.</p><h3 style="margin-top:10px">Hazard B</h3><p>Maintenance checks and signs before the vehicle is used.</p></div>
+   <div class="card"><h3>Looks count</h3><p>Cranes, lowbeds and LVs arrive clean and neat. At the mine gate, appearance is checked first, and a scruffy vehicle is held for a full inspection.</p></div>
+   <p class="small">Full forms: SCT-GPT-HSE-004 (LV, van, crane, lowbed, forklift) and tracker HSE-004A.</p>
+  </div>
+ </div>
+</div></section>
+
+<!-- 10 UNITS 3D -->
+<section class="slide dark" id="s-units" data-t="The units in 3D"><div class="in">
+ <div class="kick"><b>8</b> Know the units</div>
+ <h2>The core package moves whole. Only the auxiliaries come off.</h2>
+ <p class="lead">Turbine, gearbox and generator stay together on their skid. Drag to rotate, pinch to zoom. Tap a number, or play the removal order.</p>
+ <div class="split">
+  <div class="stage" id="tStage">
+   <div class="hud"><button id="bTitan" aria-pressed="true">Titan 130</button><button id="bMars" aria-pressed="false">Mars 100</button><button id="bIn" aria-pressed="false">See inside</button></div>
+   <div class="marks" id="marks"></div>
+   <div class="cap" id="tCap"></div>
+   <div class="hint">Illustrative, from site photos. Not OEM drawings.</div>
+  </div>
+  <div class="side">
+   <div class="row"><button id="bOrder" style="background:var(--teal);border-color:var(--teal)">Play removal order</button><button id="bReset">Reset</button></div>
+   <div><label for="ex" class="small">Pull the auxiliaries off</label><input type="range" id="ex" min="0" max="100" value="0"></div>
+   <div class="plist" id="plist"></div>
+   <table class="diff"><thead><tr><th></th><th>Titan 130</th><th>Mars 100</th></tr></thead><tbody>
+    <tr><td>On site</td><td>Units 1, 5, 6</td><td>Units 2, 3, 4</td></tr>
+    <tr><td>Package</td><td>Bigger, heavier</td><td>Smaller</td></tr>
+    <tr><td>Auxiliaries</td><td>Fewer, larger</td><td>More: VT and CT cubicles, extra panels, two coolers, more cables</td></tr>
+   </tbody></table>
+  </div>
+ </div>
+</div></section>
+
+<!-- 11 LIFT -->
+<section class="slide dark" id="s-lift" data-t="Lifting plan"><div class="in">
+ <div class="kick"><b>9</b> Lifting plan</div>
+ <h2>Two 300 t cranes, one at each site, and a support crane where we dismantle</h2>
+ <div class="stage" id="lStage"><div class="hud"><button id="lPlay">Pause</button><input type="range" id="lScrub" min="0" max="1000" value="0" aria-label="Clip position" style="max-width:280px"><button data-cam="all" aria-pressed="true">Overview</button><button data-cam="old" aria-pressed="false">Old site</button><button data-cam="new" aria-pressed="false">New site</button></div><div class="cap" id="lCap"></div><div class="hint">Not to scale. Crane sizes confirmed by lift study.</div></div>
+ <div class="g3" style="margin-top:14px">
+  <div class="card"><h3>Crane A · 300 t · old site</h3><p>Main lift. With Crane C it lifts the package off its foundation in tandem.</p></div>
+  <div class="card"><h3>Crane C · support · old site</h3><p>About 100 to 160 t. Tails the tandem lift and takes stack sections, filter houses and coolers.</p></div>
+  <div class="card"><h3>Crane B · 300 t · new site</h3><p>Sets each package and its auxiliaries while install crews work in parallel.</p></div>
+ </div>
+ <div class="hold">Every tandem lift is a critical lift: signed lift plan, Lift Engineer on site, trial lift 100 mm and hold 5 minutes, daylight only, CH 2 radio only. Certified weights and lifting points must come from GENSER and Solar first.</div>
+</div></section>
+
+<!-- 12 ELECTRICAL -->
+<section class="slide" id="s-elec" data-t="Electrical plan"><div class="in">
+ <div class="kick"><b>10</b> Electrical plan</div>
+ <h2>Every cable keeps one ID from the old site to the new one</h2>
+ <p class="lead">This is how the units start first time. Step through it.</p>
+ <div class="esteps" id="esteps"></div>
+ <div class="split">
+  <div class="mapbox" style="background:#fff"><svg id="esvg" viewBox="0 0 1000 420" role="img" aria-label="Cable path from old unit to new unit"></svg></div>
+  <div class="card" id="eD" style="min-height:220px"></div>
+ </div>
+</div></section>
+
+<!-- 13 PEOPLE -->
+<section class="slide" id="s-people" data-t="Team and interfaces"><div class="in">
+ <div class="kick"><b>11</b> Team and interfaces</div>
+ <h2>One site manager in the middle. Everyone knows who they talk to.</h2>
+ <p class="lead">Core team 10 to 15: about 5 in supervision and support, 8 to 10 skilled hands. Tap anyone to see their links.</p>
+ <div class="split">
+  <div class="net"><svg id="net" viewBox="0 0 1000 560" role="img" aria-label="Organisation and interfaces"></svg></div>
+  <div class="side"><div class="card" id="netD" style="min-height:200px"></div>
+   <div class="rhythm"><div><b>06:00</b>Toolbox talk and Take 5</div><div><b>07:00</b>Plan of day with GENSER and Solar</div><div><b>12:00</b>Midday check-in, CH 1</div><div><b>18:00</b>Daily report to GENSER</div></div>
+  </div>
+ </div>
+</div></section>
+
+<!-- 14 RADIO -->
+<section class="slide" id="s-radio" data-t="Radio plan"><div class="in">
+ <div class="kick"><b>12</b> Communication</div>
+ <h2>No phones near the turbines. Radios carry the job.</h2>
+ <p class="lead">Tap a channel to see who is on it.</p>
+ <div class="chs" id="chs"></div>
+ <div class="who" id="who"></div>
+ <div class="zones">
+  <div class="card"><h3>Turbine yards and substation</h3><p>Phones locked in the site office. Radios only, and not used within 2 m of open MV panels.</p></div>
+  <div class="card"><h3>Gas tanks and gas line</h3><p>Hazardous area. A phone or a standard radio can be a spark source. Only intrinsically safe radios go in.</p></div>
+  <div class="card"><h3>Nobody out of reach</h3><p>Anyone working alone or away from the crew calls in on CH 1 every 60 minutes. Spare charged battery for every radio.</p></div>
+ </div>
+</div></section>
+
+<!-- 15 WELFARE -->
+<section class="slide" id="s-welfare" data-t="Welfare"><div class="in">
+ <div class="kick"><b>13</b> Food, water, transport and housing</div>
+ <h2>A fed, rested crew, on time every day</h2>
+ <div class="card">
+  <div class="row" style="justify-content:space-between"><h3 style="margin:0">A day on site</h3><span class="small">Tap a time</span></div>
+  <div class="day"><div class="dayline" id="dayline"><span class="sun" id="sun"></span></div></div>
+  <p id="dayD" style="font-size:16px;min-height:48px;margin-top:10px"></p>
+ </div>
+ <div class="g3" style="margin-top:14px">
+  <div class="card"><h3>Drinking water</h3><div class="row"><input type="range" id="wcrew" min="10" max="33" value="15" aria-label="People on site" style="max-width:150px"><span id="wcrewN" class="small"></span></div><p><b class="big" id="wl" style="font-size:34px"></b> litres a day</p><p class="small">8 litres per person per shift, sealed bottles, cool boxes restocked at 10:00 and 14:00.</p></div>
+  <div class="card"><h3>Transport</h3><p>One crew van and two light vehicles, all with beacon, horn, reverse alarm and radio. Van leaves housing at 05:40, collects lunch at 11:15 and returns at 17:45. No public-road driving between 18:00 and 06:00.</p></div>
+  <div class="card"><h3>Housing</h3><p>One good place found during the visit. Before mobilisation we see two more and score all three on travel time, beds, water and power, security, food, price and quiet for night crew.</p><div class="steps3"><div class="done">Option A found</div><div>Visit B and C</div><div>Score and book</div></div></div>
+ </div>
+</div></section>
+
+<!-- 16 PLANS -->
+<section class="slide" id="s-plans" data-t="Plans ready"><div class="in">
+ <div class="kick"><b>14</b> Plans ready</div>
+ <h2>The site pack is drafted. We go in with paperwork done.</h2>
+ <p class="lead">Rev 0 drafts, built for this job, reviewed against the mining regulations (L.I. 2182). Each is updated once GENSER's scope arrives. Tap one.</p>
+ <div class="split">
+  <div class="docs" id="docs"></div>
+  <div class="card" id="docD" style="min-height:260px"></div>
+ </div>
+</div></section>
+
+<!-- 17 PROGRAMME -->
+<section class="slide" id="s-prog" data-t="Programme"><div class="in">
+ <div class="kick"><b>15</b> Programme</div>
+ <h2>The current programme runs 44 days against a 20-day target</h2>
+ <p class="lead">Master Programme v2: one unit down at a time, first shutdown 11 Jan 2027, last unit back on load 24 Feb 2027.</p>
+ <div class="gantt" id="gantt"></div>
+ <div class="hold">Options to shorten it, to agree with GENSER and Solar: longer working hours, or starting the next shutdown before the last unit is back on load. Mine rules cap surface work at 8 hours a day unless Gold Fields approves longer shifts in writing.</div>
+</div></section>
+
+<!-- 18 SCOPE -->
+<section class="slide dark" id="s-scope" data-t="Scope"><div class="in">
+ <div class="kick"><b>16</b> Next step</div>
+ <h2>What we need from GENSER: the written Scope of Work</h2>
+ <p class="lead">Our plans are ready to lock in. Final crews, cranes and pricing depend on confirming exactly which packages are ours.</p>
+ <div class="wp" id="wp"></div>
+ <div class="hold"><b>Request:</b> please share the written Scope of Work and confirm the substation and gas packages. Our plans then lock in.</div>
+</div></section>
+
+<!-- 20 THANKS -->
+<section class="slide dark" id="s-thanks" data-t="Thank you">
+ <div class="photo-bg"><img src="assets/foundations2.jpg" alt=""></div>
+ <div class="thanks"><div>
+  <span class="logo rv" style="align-self:center"><img alt="SteelCore Technologies" src="assets/logo.jpg"></span>
+  <h1 class="rv" style="--d:1;margin-top:22px">Thank you</h1>
+  <p class="lead rv" style="--d:2;margin:12px auto;color:#dce9ee">Plan early. Arrive ready. Report daily.</p>
+ </div></div>
+</section>
+</main>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo"><button id="lbX">Close</button><figure id="lbF"></figure></div>
+<nav class="nav"><button id="prev" aria-label="Previous slide">←</button><button id="next" aria-label="Next slide">→</button><div class="dots" id="dots"></div><button id="fs" aria-label="Full screen">⛶</button><span class="count" id="count"></span></nav>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const deck=$('#deck');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RED=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const SVGNS='http://www.w3.org/2000/svg';
+
+/* ---------- 3 timeline ---------- */
+const TL=[
+ {k:'Travel',s:'Crew from many places',h:'The crew travelled from different places, which made one shared arrival time hard to hold.',l:'Coordination needs one owner and one plan everyone has seen.',f:'Site manager owns the travel plan. Crew is in Tarkwa the evening before. Meet-up confirmed the day before on the group channel.'},
+ {k:'Arrival',s:'Reached the mine late',h:'We reached the mine later than planned.',l:'On a mine, a late arrival loses the whole day. Everything runs on fixed slots.',f:'Travel the day before. At the gate by 07:00 on arrival day.'},
+ {k:'Induction',s:'Missed the slot',h:'By the time we arrived, the induction slot had passed, so nobody could be inducted that day.',l:'No induction, no access. Induction is booked, not assumed.',f:'Book induction with names, IDs and medicals at least 3 working days ahead. Confirm in writing.'},
+ {k:'Drone',s:'Permit takes ~3 days',h:'We planned a drone survey and only learned on site that it needs a mine permit, which takes about 3 days.',l:'Mines run on permits for everything, drones included.',f:'Every activity is checked against the permit list when we plan. Drone request goes in 21 working days ahead.'},
+ {k:'Site purchases',s:'Small urgent needs',h:'Small urgent purchases on site needed approval from head office, which takes time on a remote site.',l:'The site team needs ready funds with clear controls.',f:'A monitored project account and a site float with clear limits, receipts and weekly reconciliation.'}];
+let tlOn=0;
+function drawTL(){$('#tl').querySelectorAll('button').forEach(b=>b.remove());$('#tl').insertAdjacentHTML('beforeend',TL.map((t,i)=>`<button class="hv ${i==tlOn?'on':''}" data-i="${i}" aria-pressed="${i==tlOn}"><span class="dot">${i+1}</span><b>${t.k}</b><small>${t.s}</small></button>`).join(''));
+ const x=20+tlOn/(TL.length-1)*(960*.8);$('#tlfill').setAttribute('x2',tlOn?x:20);
+ const t=TL[tlOn];$('#lesson').innerHTML=`<div class="card"><h3>What happened</h3><p>${t.h}</p></div><div class="card"><h3>Lesson</h3><p>${t.l}</p></div><div class="card"><h3>What we change</h3><p>${t.f}</p></div>`}
+$('#tl').addEventListener('click',e=>{const b=e.target.closest('button');if(b){tlOn=+b.dataset.i;drawTL()}});drawTL();
+
+/* ---------- 4 gallery + lightbox ---------- */
+const lb=$('#lb'),lbF=$('#lbF');let lbLast=null;
+function openLB(b){lbLast=b;const c=esc(b.dataset.c||'');lbF.innerHTML=b.dataset.v?`<video src="${b.dataset.v}" controls autoplay muted loop playsinline></video><figcaption>${c}</figcaption>`:`<img src="${b.dataset.i}" alt=""><figcaption>${c}</figcaption>`;lb.classList.add('on');$('#lbX').focus()}
+function closeLB(){lb.classList.remove('on');lbF.innerHTML='';lbLast&&lbLast.focus()}
+$$('.ph').forEach(b=>b.addEventListener('click',()=>openLB(b)));$('#lbX').onclick=closeLB;lb.addEventListener('click',e=>{if(e.target===lb)closeLB()});
+
+/* ---------- 5 countdown ---------- */
+const CD=[{t:35,n:'Approvals pack starts',p:'Permit list, risk assessment, method statements, lift plans'},{t:21,n:'Submissions to the mine',p:'Vehicle and crane papers, people list, medicals, drone request'},{t:14,n:'Kit inspected and tagged',p:'Tools, harnesses, PPE and radios checked at our yard'},{t:10,n:'In-house training',p:'Safety induction and the decouple / couple briefing'},{t:7,n:'Logistics locked',p:'Housing, food, water, float loaded, van rota'},{t:3,n:'Last notice to the mine',k:1,p:'Drone, arrival list and vehicle list confirmed'},{t:1,n:'Travel and pre-starts',p:'Convoy to Tarkwa, arrive by evening'},{t:0,n:'On site by 07:00',k:1,p:'Induction first, then gate passes'}];
+function backWD(d,n){const x=new Date(d);while(n>0){x.setDate(x.getDate()-1);const w=x.getDay();if(w&&w<6)n--}return x}
+function wdBetween(a,b){let n=0;const x=new Date(a);while(x<b){x.setDate(x.getDate()+1);const w=x.getDay();if(w&&w<6)n++}return n}
+const fmt=d=>d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
+function drawCD(){const v=$('#mobDate').value;if(!v)return;const[y,m,dd]=v.split('-').map(Number);const base=new Date(y,m-1,dd);const now=new Date();now.setHours(0,0,0,0);
+ let past=0;$('#cd').innerHTML=CD.map((c,i)=>{const d=backWD(base,c.t);const late=d<now;if(late)past++;return `<div class="cdi rv ${c.k?'key':''} ${late?'past':''}" style="--d:${i}"><div class="n">${c.t||'Day 0'}</div><div class="u">${c.t?(c.t==1?'working day before':'working days before'):'arrival'}</div><div class="d">${fmt(d)}${late?' · late':''}</div><h3>${c.n}</h3><p>${c.p}</p></div>`}).join('');
+ const left=wdBetween(now,base);const first=backWD(base,35);
+ $('#cdnote').textContent=base<=now?'That date has passed.':past?`${left} working days to arrival. ${past} step${past>1?'s are':' is'} already late: start them now.`:`${left} working days to arrival. First step starts ${fmt(first)}.`;
+ $('#cdnote').style.color=past?'var(--hv)':'var(--teal2)';
+ $('#cdbar').style.width=Math.max(4,Math.min(100,(1-left/40)*100))+'%';
+ if($('#s-gate').classList.contains('seen')){$('#s-gate').classList.remove('seen');void $('#s-gate').offsetWidth;$('#s-gate').classList.add('seen')}}
+$('#mobDate').value='2027-01-11';$('#mobDate').addEventListener('input',drawCD);drawCD();
+
+/* ---------- 6 site map ---------- */
+const map=$('#map');
+const UNITS=[[90,150,'U1'],[200,150,'U2'],[310,150,'U3'],[90,265,'U4'],[200,265,'U5'],[310,265,'U6']];
+const OBS=[250,470];
+function hull(pts){pts=pts.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);const lo=[],up=[];for(const p of pts){while(lo.length>1&&cr(lo[lo.length-2],lo[lo.length-1],p)<=0)lo.pop();lo.push(p)}for(const p of pts.slice().reverse()){while(up.length>1&&cr(up[up.length-2],up[up.length-1],p)<=0)up.pop();up.push(p)}return lo.slice(0,-1).concat(up.slice(0,-1))}
+function shadow(x,y,w,h){const c=[[x,y],[x+w,y],[x,y+h],[x+w,y+h]];const far=c.map(p=>[p[0]+(p[0]-OBS[0])*.9,p[1]+(p[1]-OBS[1])*.9]);return hull(c.concat(far)).map(p=>p.join(',')).join(' ')}
+const MAPINFO={
+ ground:'<span class="tag nv">From the ground</span><h3 style="margin-top:8px">Blind spots behind and between units</h3><p>Standing at the gate, the packages, filter houses and stacks hide the back of each unit, the roof-level parts, the edges of the platform and overhead lines. Those are exactly the places a crane pad, a slew path or a trailer turn has to fit.</p>',
+ drone:'<span class="tag">From the drone</span><h3 style="margin-top:8px">One flight sees everything</h3><ul><li>Backs and edges of every unit, roofs and stack tops</li><li>Crane pad space, slew paths, overhead lines</li><li>The route and turning points for the trailer</li><li>A before-and-after record of both sites</li></ul><p><b>Permit:</b> about 3 days to approve. We request it 21 working days ahead, with pilot licence, registration and flight plan.</p>',
+ phones:'<span class="tag hv">Phone-free and gas zones</span><h3 style="margin-top:8px">Why no phones</h3><p><b>Gas tanks and gas line:</b> a hazardous area. A phone or a standard radio can be a spark source. Only intrinsically safe radios go in.</p><p><b>Turbine yards and substation:</b> phones are not allowed. Radios only.</p><p>Much of the site has no signal anyway, so radios are our main line.</p>',
+ cranes:'<span class="tag nv">Crane positions</span><h3 style="margin-top:8px">Three cranes, two workfronts</h3><p><b>Crane A, 300 t</b> and <b>Crane C, support</b> at the old site for tandem lifts. <b>Crane B, 300 t</b> at the new site. The trailer runs between them under escort. Slew limits keep loads away from running units.</p>'};
+function drawMap(){let h='';
+ h+='<defs><pattern id="hz" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#f2552c22"/><line x1="0" y1="0" x2="0" y2="10" stroke="#f2552c" stroke-width="3" opacity=".5"/></pattern><radialGradient id="dg"><stop offset="0" stop-color="#13a696" stop-opacity=".35"/><stop offset="1" stop-color="#13a696" stop-opacity="0"/></radialGradient></defs>';
+ h+='<rect x="30" y="80" width="430" height="420" rx="14" fill="#d6dcd8" stroke="#b5c0c4"/><text x="46" y="108" font-family="Archivo" font-weight="800" font-size="20" fill="#0f2a3d">OLD SITE</text>';
+ h+='<rect x="600" y="80" width="370" height="420" rx="14" fill="#e2d6c2" stroke="#c9b89a"/><text x="616" y="108" font-family="Archivo" font-weight="800" font-size="20" fill="#0f2a3d">NEW SITE</text>';
+ h+='<path id="route" d="M460 430 C520 430 540 330 600 330" stroke="#9c8d78" stroke-width="22" fill="none" stroke-linecap="round"/><path d="M460 430 C520 430 540 330 600 330" stroke="#fff" stroke-width="2" stroke-dasharray="8 8" fill="none"/><text x="488" y="470" font-size="14" fill="#5a6d7b">≈ 0.75 km</text>';
+ // ground shadows layer
+ h+='<g class="layer" id="L-ground">'+UNITS.map(u=>`<polygon points="${shadow(u[0],u[1],80,62)}" fill="#0f2a3d" opacity=".16"/>`).join('')+`<path d="M${OBS[0]} ${OBS[1]} L120 120 M${OBS[0]} ${OBS[1]} L400 120" stroke="#0f2a3d" stroke-dasharray="4 6" opacity=".5"/><g transform="translate(${OBS[0]} ${OBS[1]})"><circle r="12" fill="#0f2a3d"/><circle r="5" cy="-4" fill="#fff"/></g><text x="${OBS[0]+18}" y="${OBS[1]+5}" font-size="14" fill="#0f2a3d">we stand here</text></g>`;
+ // units
+ h+=UNITS.map(u=>`<g><rect x="${u[0]}" y="${u[1]}" width="80" height="62" rx="4" fill="#efe9dc" stroke="#a89b80"/><rect x="${u[0]+52}" y="${u[1]+6}" width="22" height="22" rx="11" fill="#9aa5aa"/><text x="${u[0]+8}" y="${u[1]+54}" font-family="Archivo" font-weight="700" font-size="14" fill="#0f2a3d">${u[2]}</text></g>`).join('');
+ h+='<rect x="90" y="380" width="120" height="44" rx="4" fill="#fff" stroke="#9aa5aa"/><text x="100" y="407" font-size="13" fill="#0f2a3d">Substation</text>';
+ h+='<rect x="300" y="372" width="120" height="60" rx="30" fill="#dfe6e9" stroke="#9aa5aa"/><text x="318" y="406" font-size="13" fill="#0f2a3d">Gas tanks, RMS</text>';
+ for(let i=0;i<5;i++)h+=`<rect x="${640+i*62}" y="420" width="54" height="40" rx="3" fill="#c9a86b" opacity=".5"/>`;
+ h+='<text x="640" y="480" font-size="13" fill="#5a6d7b">containers to set</text>';
+ for(let r=0;r<2;r++)for(let c=0;c<3;c++)h+=`<rect x="${640+c*105}" y="${150+r*115}" width="80" height="62" rx="4" fill="none" stroke="#8a7a5c" stroke-dasharray="6 4"/>`;
+ // phones layer
+ h+='<g class="layer off" id="L-phones"><rect x="76" y="136" width="330" height="205" rx="8" fill="url(#hz)" stroke="#f2552c"/><rect x="82" y="372" width="136" height="60" rx="6" fill="url(#hz)" stroke="#f2552c"/><ellipse cx="360" cy="402" rx="88" ry="58" fill="url(#hz)" stroke="#f2552c" stroke-width="2"/><text x="290" y="485" font-size="14" font-weight="700" fill="#b23a17">gas: intrinsically safe radios only</text><text x="84" y="132" font-size="14" font-weight="700" fill="#b23a17">turbine yard: no phones</text><rect x="626" y="136" width="330" height="205" rx="8" fill="url(#hz)" stroke="#f2552c"/></g>';
+ // drone layer
+ h+='<g class="layer off" id="L-drone"><path id="dpath" d="M60 130 H440 V200 H60 V270 H440 V340 H60 V410 H440 L620 140 H950 V230 H620 V320 H950 V410 H620" fill="none" stroke="#13a696" stroke-width="2" stroke-dasharray="6 6"/><g id="drone"><circle r="60" fill="url(#dg)"/><g fill="#0f2a3d"><rect x="-10" y="-4" width="20" height="8" rx="3"/><circle cx="-14" cy="-10" r="6" fill="none" stroke="#0f2a3d" stroke-width="2"/><circle cx="14" cy="-10" r="6" fill="none" stroke="#0f2a3d" stroke-width="2"/><circle cx="-14" cy="10" r="6" fill="none" stroke="#0f2a3d" stroke-width="2"/><circle cx="14" cy="10" r="6" fill="none" stroke="#0f2a3d" stroke-width="2"/></g></g></g>';
+ // cranes layer
+ h+='<g class="layer off" id="L-cranes">'+[[180,350,'A',118],[420,215,'C',80],[860,370,'B',118]].map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="${c[3]}" fill="#13a69614" stroke="#13a696" stroke-dasharray="6 5"/><circle cx="${c[0]}" cy="${c[1]}" r="17" fill="#f2b51c" stroke="#0f2a3d" stroke-width="2"/><text x="${c[0]}" y="${c[1]+5}" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="15" fill="#0f2a3d">${c[2]}</text>`).join('')+'<g id="trl"><rect x="-22" y="-8" width="44" height="16" rx="3" fill="#f2552c"/></g></g>';
+ map.innerHTML=h}
+drawMap();
+let mapL='ground';
+function setMap(l){mapL=l;$$('#mapBtns button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));['ground','drone','phones','cranes'].forEach(k=>$('#L-'+k).classList.toggle('off',k!==l));$('#mapInfo').innerHTML=MAPINFO[l]}
+$('#mapBtns').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setMap(b.dataset.l)});setMap('ground');
+const dP=$('#dpath'),dD=$('#drone'),rP=$('#route'),tr=$('#trl');let dL=0,rL=0;try{dL=dP.getTotalLength();rL=rP.getTotalLength()}catch(e){}
+
+/* ---------- 7 access ---------- */
+const ACC=[
+ {t:'Mobile elevating platforms are banned',s:'No scissor lifts or boom lifts on this mine.',m:'Work at height uses approved scaffold, or a forklift with a certified work cage where the mine allows it. We plan every high task with that in mind.',ic:'<path d="M6 26h20M10 26V12h12v14M8 12l8-6 8 6" stroke="#f2552c" stroke-width="2" fill="none"/><path d="M4 4l24 24" stroke="#f2552c" stroke-width="2.5"/>'},
+ {t:'Our own forklift needs papers',s:'Permits, inspection and safety tags before it enters.',m:'Inspection certificate, operator certificate, mine inspection tag in date, pre-start every shift. Submitted 21 working days ahead with the vehicle list.',ic:'<path d="M6 24V8h8l4 8v8M18 16h6V6M24 6v18h4M6 24h14" stroke="#7fe0d2" stroke-width="2" fill="none"/><circle cx="10" cy="25" r="3" fill="#7fe0d2"/><circle cx="18" cy="25" r="3" fill="#7fe0d2"/>'},
+ {t:'Hire scaffolds already on site',s:'Contractors on the mine already hold approved scaffolds.',m:'We get their prices, hire locally and bill the cost through to GENSER. Saves permits, transport and inspection time.',ic:'<path d="M6 28V4M26 28V4M6 10h20M6 18h20M6 26h20M6 10l20 8M6 18l20 8" stroke="#7fe0d2" stroke-width="2" fill="none"/>'},
+ {t:'Brand new or excellent condition',s:'From harnesses down to a screwdriver.',m:'Inspected, colour-tagged for the quarter and on the equipment register with serial numbers before it leaves our yard (tool register HSE-006).',ic:'<path d="M16 3l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" stroke="#7fe0d2" stroke-width="2" fill="none"/>'},
+ {t:'Cordless tools only',s:'Battery tools, no trailing leads.',m:'Battery torque wrenches and nut runners, drills, grinders and lights. Spare packs and a charging station in the tool container. We have found suppliers for the battery bolting tools.',ic:'<rect x="5" y="10" width="18" height="12" rx="2" stroke="#7fe0d2" stroke-width="2" fill="none"/><path d="M23 14h4v4h-4M10 14l3 4h-3l3 4" stroke="#7fe0d2" stroke-width="2" fill="none"/>'},
+ {t:'Clean and neat at the gate',s:'Appearance is checked before function.',m:'A dirty or tatty crane, lowbed or LV is held for a full inspection and can lose us a day. Everything is washed and tidy the day before.',ic:'<path d="M4 20h24l-3-8H7zM8 20v4M24 20v4" stroke="#7fe0d2" stroke-width="2" fill="none"/><path d="M12 6l1 2 2 1-2 1-1 2-1-2-2-1 2-1zM22 4l1 2 2 1-2 1-1 2-1-2-2-1 2-1z" fill="#7fe0d2"/>'}];
+$('#access').innerHTML=ACC.map((a,i)=>`<button class="flip rv" style="--d:${i}" aria-expanded="false"><div class="ic"><svg viewBox="0 0 32 32">${a.ic}</svg></div><h3>${a.t}</h3><p style="margin:0;color:var(--mute)">${a.s}</p><div class="more"><p style="margin-top:10px">${a.m}</p></div><div class="hint">What we do →</div></button>`).join('');
+$('#access').addEventListener('click',e=>{const b=e.target.closest('.flip');if(b){const o=b.classList.toggle('open');b.setAttribute('aria-expanded',o)}});
+
+/* ---------- 8 kit ---------- */
+const KIT=[
+ {n:'Hard hat',q:1,ic:'<path d="M8 34h48M12 34c0-12 8-20 20-20s20 8 20 20" stroke="#0f2a3d" stroke-width="3" fill="#ffffff"/><path d="M28 14h8v10h-8z" fill="#13a696"/>',d:'Mine-approved, with chin strap. Operations colour as the mine requires. One each, plus a few spares at the site office for visitors.'},
+ {n:'Safety glasses',q:2,ic:'<path d="M6 26c0-6 4-8 10-8h8c2 0 4 2 8 2s6-2 8-2h8c6 0 10 2 10 8s-4 10-10 10h-6c-4 0-6-4-10-4s-6 4-10 4h-6C10 36 6 32 6 26z" fill="#bfe7e0" stroke="#0f2a3d" stroke-width="3"/>',d:'Two pairs each: one in use and one spare. Clear for general work, plus a tinted pair for outdoor glare.'},
+ {n:'Dexterity gloves',q:2,ic:'<path d="M20 52V28l-4-10a3 3 0 015-2l5 10V10a3 3 0 016 0v14-18a3 3 0 016 0v18-14a3 3 0 016 0v26c0 10-6 16-14 16h-2c-4 0-8 0-8 0z" fill="#ffffff" stroke="#0f2a3d" stroke-width="3"/>',d:'Thin, flexible gloves for fine work: terminations, bolts, small fittings. Two pairs per person.'},
+ {n:'Cut and grip gloves',q:2,ic:'<path d="M20 52V28l-4-10a3 3 0 015-2l5 10V10a3 3 0 016 0v14-18a3 3 0 016 0v18-14a3 3 0 016 0v26c0 10-6 16-14 16h-2c-4 0-8 0-8 0z" fill="#f2b51c" stroke="#0f2a3d" stroke-width="3"/><path d="M26 40h18M26 46h18" stroke="#0f2a3d" stroke-width="2"/>',d:'Cut-resistant with a gripping palm, for sharp edges and moving steel when rigging and handling. Not ordinary work gloves. Two pairs per person.'},
+ {n:'Hi-vis coverall',q:2,ic:'<path d="M22 8h20l8 8-6 6v34H20V22l-6-6z" fill="#13283a"/><path d="M20 30h24M20 38h24" stroke="#f2b51c" stroke-width="4"/>',d:'Long-sleeve coverall with reflective tape. Two each so one can be washed.'},
+ {n:'Safety boots',q:1,ic:'<path d="M14 12h14v24l20 6c4 1 6 4 6 8v2H14z" fill="#3b2a1e"/><path d="M14 48h40" stroke="#0f2a3d" stroke-width="4"/>',d:'Steel toe cap, oil-resistant sole. One pair each.'},
+ {n:'Full-body harness',q:1,ic:'<path d="M22 8v48M42 8v48M22 24h20M22 40l20-8M22 32l20 8" stroke="#f2552c" stroke-width="4" fill="none"/><circle cx="32" cy="10" r="4" fill="#0f2a3d"/>',d:'Full-body harness with twin shock-absorbing lanyard. Inspected and tagged; only for those trained to work at height.'},
+ {n:'Hearing and dust',q:1,ic:'<path d="M18 30a14 14 0 0128 0" stroke="#0f2a3d" stroke-width="4" fill="none"/><rect x="12" y="28" width="10" height="16" rx="4" fill="#13a696"/><rect x="42" y="28" width="10" height="16" rx="4" fill="#13a696"/>',d:'Ear plugs or muffs near running units, and FFP2 masks for grinding and dusty work.'}];
+let kitOn=0;
+function drawKit(){const n=+$('#crew').value;$('#crewN').textContent=n;$('#kit').innerHTML=KIT.map((k,i)=>`<button aria-pressed="${i===kitOn}" data-i="${i}"><svg viewBox="0 0 64 64">${k.ic}</svg>${k.n}<small>${k.q} each · ${Math.ceil(n*k.q*1.1)} to order</small></button>`).join('');
+ const k=KIT[kitOn];$('#kitD').innerHTML=`<svg viewBox="0 0 64 64" style="width:72px;height:72px">${k.ic}</svg><h3>${k.n}</h3><p>${k.d}</p><p class="small" style="margin-top:12px">Order quantity includes a 10% site float. Total items for ${n} people: <b>${KIT.reduce((a,k)=>a+Math.ceil(n*k.q*1.1),0)}</b>. Issue recorded in the PPE register (HSE-005).</p>`}
+$('#kit').addEventListener('click',e=>{const b=e.target.closest('button');if(b){kitOn=+b.dataset.i;drawKit()}});$('#crew').addEventListener('input',drawKit);drawKit();
+
+/* ---------- 9 pre-start ---------- */
+const VEH={'LV':{a:['Brakes firm, stops straight','Hand brake holds on slope','Steering: no free play','Seat belts, all seats','Horn works','Reverse alarm works','Flashing beacon works','Head, tail, brake lights, indicators','Tyres: no cuts or bulges','Wheel nuts tight','No fuel, oil or coolant leaks','Fire extinguisher charged and tagged','Windscreen clear, wipers work'],b:['Fluid levels','Buggy whip flag and light','Mine ID number visible','Radio works on CH 1','First aid kit sealed','Triangles and wheel chocks','Clean inside and out']},
+ 'Crew van':{a:['Brakes firm, stops straight','Seat belts at every seat, no standing','Horn works','Reverse alarm works','Flashing beacon works','Lights and indicators','Tyres and wheel nuts','No leaks','Fire extinguisher charged and tagged','Emergency exit opens and latches'],b:['Radio works on CH 1','Passenger capacity marked, head count','Cool box with drinking water loaded','Food carriers clean','First aid kit sealed','Clean inside and out']},
+ 'Crane':{a:['Examination certificate in date, in cab','Load moment indicator works','Anti-two-block cut-out works','Hoist and boom brakes hold','Hook latch works, hook undamaged','Wire rope: no broken wires or kinks','Outriggers, pads and mats good','Slew, travel, reverse alarms and horn','Emergency stop works','Operator certified for this crane','Load chart matches configuration','Signed lift plan and permit at crane'],b:['Boom pins and retainers','Sheaves and rope guides','Access steps and handrails','Radio on CH 2 checked','In the lifting register']},
+ 'Lowbed':{a:['Prime mover and trailer brakes, air builds','King pin locked, safety pin in','Air and electrical lines connected','Lights, side markers, beacons','Horn and reverse alarm','Tyres on all axles, nuts tight','Hydraulic suspension level, no leaks','Lashing chains and binders certified'],b:['Deck clean, dunnage ready','Abnormal load signs and escort lights','Route plan and escort briefing done','Radio on CH 3 checked','Clean and neat']}};
+let veh='LV';const VS={};
+function drawV(){$('#vt').innerHTML=Object.keys(VEH).map(k=>`<button aria-pressed="${k===veh}" data-k="${k}">${k}</button>`).join('');const S=VS[veh]||(VS[veh]={}),V=VEH[veh];
+ const row=(g,x,i)=>{const s=S[g+i]||0;return `<button data-g="${g}${i}" class="${s==1?'ok':s==2?'x':''}" aria-label="${esc(x)}: ${s==1?'OK':s==2?'defect':'not checked'}"><i>${s==1?'✓':s==2?'✕':''}</i>${x}</button>`};
+ $('#pl').innerHTML=`<h4>Hazard A: do not start if any fail</h4>${V.a.map((x,i)=>row('a',x,i)).join('')}<h4>Hazard B: maintenance checks before use</h4>${V.b.map((x,i)=>row('b',x,i)).join('')}`;
+ const aX=V.a.some((_,i)=>S['a'+i]==2),bX=V.b.some((_,i)=>S['b'+i]==2),all=V.a.every((_,i)=>S['a'+i])&&V.b.every((_,i)=>S['b'+i]),done=Object.values(S).filter(Boolean).length,tot=V.a.length+V.b.length;
+ const st=$('#vst');st.className='status '+(aX?'stop':bX?'wait':all?'go':done?'wait':'idle');
+ st.textContent=aX?'UNFIT. Do not start. Tag out and call the Site Lead.':bX?'PARTIALLY FIT. Maintenance must check and sign before use.':all?'FIT. Cleared to work this shift.':done?`${done} of ${tot} checked. Not cleared yet.`:`${tot} checks for the ${veh.toLowerCase()}. Tap to start.`}
+$('#vt').addEventListener('click',e=>{const b=e.target.closest('button');if(b){veh=b.dataset.k;drawV()}});
+$('#pl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const S=VS[veh];S[b.dataset.g]=((S[b.dataset.g]||0)+1)%3;drawV();const nb=$(`#pl button[data-g="${b.dataset.g}"]`);nb&&nb.focus()});drawV();
+
+/* ---------- 12 electrical ---------- */
+const ES=[
+ {n:'Read the drawings',d:'Our Electrical Supervisor reads the single-line diagram, schematics, terminal plans and cable schedule for the unit and marks them up before anyone touches a cable.',f:'draw'},
+ {n:'Isolate and prove dead',d:'GENSER isolates under their permit. We apply our locks and test for dead before work starts. Nothing is assumed dead.',f:'lock'},
+ {n:'Tag both ends',d:'Each cable gets one ID on both ends, for example U3-CT-014, and the terminals are photographed. On the Mars units this includes every VT and CT wire, with ratio and polarity recorded.',f:'tag'},
+ {n:'Disconnect and protect',d:'Cores are disconnected, taped and bagged, glands capped. The cable board shows the status of every cable.',f:'cut'},
+ {n:'Recover or replace',d:'Long runs are drummed and recovered; others are replaced with new cable pulled to the new site. Same ID either way.',f:'drum'},
+ {n:'Pull and terminate',d:'At the new site each cable lands on the same terminal it left, checked against the photos and the marked-up drawing.',f:'land'},
+ {n:'Test',d:'Insulation resistance and continuity on every cable, then loop checks with GENSER. Results go in the unit test pack.',f:'test'},
+ {n:'Hand over',d:'GENSER energises. Solar Turbines starts the unit. We hand over the signed test pack and as-built mark-ups.',f:'go'}];
+let eOn=0;
+function drawE(){$('#esteps').innerHTML=ES.map((s,i)=>`<button aria-pressed="${i===eOn}" data-i="${i}">${i+1} · ${s.n}</button>`).join('');const s=ES[eOn];$('#eD').innerHTML=`<span class="tag">Step ${eOn+1} of ${ES.length}</span><h3 style="margin-top:8px">${s.n}</h3><p>${s.d}</p><div class="row" style="margin-top:12px"><button id="eP" ${eOn?'':'disabled'}>Back</button><button id="eN" ${eOn<ES.length-1?'':'disabled'} style="background:var(--navy);color:#fff">Next step</button></div>`;
+ $('#eP').onclick=()=>{eOn--;drawE()};$('#eN').onclick=()=>{eOn++;drawE()};
+ const k=eOn,on=i=>k>=i?1:.25;
+ let h=`<rect x="30" y="90" width="200" height="240" rx="10" fill="#efe9dc" stroke="#a89b80"/><text x="46" y="120" font-family="Archivo" font-weight="800" font-size="16" fill="#0f2a3d">OLD UNIT PANEL</text>`;
+ for(let i=0;i<6;i++)h+=`<rect x="60" y="${140+i*28}" width="140" height="18" rx="3" fill="#fff" stroke="#9aa5aa"/><circle cx="190" cy="${149+i*28}" r="5" fill="${k>=1?'#f2552c':'#13a696'}"/>`;
+ h+=`<rect x="770" y="90" width="200" height="240" rx="10" fill="#e3f4f0" stroke="#13a696"/><text x="786" y="120" font-family="Archivo" font-weight="800" font-size="16" fill="#0f2a3d">NEW UNIT PANEL</text>`;
+ for(let i=0;i<6;i++)h+=`<rect x="800" y="${140+i*28}" width="140" height="18" rx="3" fill="#fff" stroke="#9aa5aa"/><circle cx="810" cy="${149+i*28}" r="5" fill="${k>=7?'#13a696':k>=5?'#f2b51c':'#cdd6da'}"/>`;
+ const cab=k<3?'M200 205 C330 205 380 205 500 205':k<5?'M200 205 C330 205 360 300 470 310':'M200 205 C330 205 360 300 470 310 M530 310 C640 300 680 205 800 205';
+ h+=`<path d="${cab}" stroke="${k>=6?'#13a696':'#0f2a3d'}" stroke-width="8" fill="none" stroke-linecap="round" ${k>=6?'stroke-dasharray="14 8" style="animation:flow .6s linear infinite"':''}/>`;
+ if(k>=4)h+=`<g opacity="${on(4)}"><circle cx="500" cy="310" r="46" fill="#c9a86b" stroke="#6b5530" stroke-width="4"/><circle cx="500" cy="310" r="14" fill="#6b5530"/><text x="500" y="384" text-anchor="middle" font-size="14" fill="#5a6d7b">drum, same ID</text></g>`;
+ if(k>=2)h+=`<g><rect x="222" y="178" width="96" height="26" rx="5" fill="#f2b51c"/><text x="270" y="196" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="14" fill="#0f2a3d">U3-CT-014</text></g>`;
+ if(k>=5)h+=`<g><rect x="690" y="178" width="96" height="26" rx="5" fill="#f2b51c"/><text x="738" y="196" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="14" fill="#0f2a3d">U3-CT-014</text></g>`;
+ if(k===0)h+=`<g><rect x="330" y="40" width="300" height="130" rx="8" fill="#fff" stroke="#0f2a3d"/><path d="M360 80h60v40h60M480 120h40v-40h60M420 80v-20M540 80v-20" stroke="#0f2a3d" stroke-width="2" fill="none"/><text x="350" y="160" font-size="13" fill="#5a6d7b">single-line diagram, marked up</text></g>`;
+ if(k===1)h+=`<g transform="translate(250 120)"><rect x="-18" y="0" width="36" height="30" rx="5" fill="#f2552c"/><path d="M-10 0v-10a10 10 0 0120 0v10" stroke="#f2552c" stroke-width="5" fill="none"/><text x="26" y="22" font-size="14" fill="#b23a17" font-weight="700">LOCKED OUT</text></g>`;
+ if(k===3)h+=`<text x="330" y="190" font-size="14" fill="#5a6d7b">cores taped, glands capped</text>`;
+ if(k===6)h+=`<g transform="translate(560 90)"><rect width="150" height="70" rx="8" fill="#0f2a3d"/><text x="14" y="30" fill="#7fe0d2" font-family="Archivo" font-weight="800" font-size="20">IR &gt;100 MΩ</text><text x="14" y="54" fill="#fff" font-size="13">continuity OK</text></g>`;
+ if(k===7)h+=`<g transform="translate(870 60)"><circle r="22" fill="#13a696"/><path d="M-9 0l6 6 12-12" stroke="#fff" stroke-width="4" fill="none"/></g>`;
+ $('#esvg').innerHTML=h}
+$('#esteps').addEventListener('click',e=>{const b=e.target.closest('button');if(b){eOn=+b.dataset.i;drawE()}});drawE();
+
+/* ---------- 13 network ---------- */
+const N={
+ sm:{x:500,y:270,t:'Site Manager',s:'SteelCore',c:'#0f2a3d',d:'Single point of contact for GENSER and Gold Fields. Owns the programme, approvals, daily report and cash. Coordinates mechanical and electrical so neither works blind.'},
+ gen:{x:160,y:80,t:'GENSER',s:'Client, operations',c:'#174560',d:'Releases each unit, isolates and certifies gas-free under their permit, receives the daily report at 18:00.'},
+ ctl:{x:160,y:200,t:'GENSER control room',s:'Unit release, start-up',c:'#174560',d:'Talks to our Site Manager and Electrical Supervisor about isolations, releases and energising. Told before every lift near running units.'},
+ sol:{x:840,y:80,t:'Solar Turbines',s:'OEM',c:'#174560',d:'Lifting points and procedure, shipping locks, alignment and start-up. We work under their lead on those tasks and share our method before each unit.'},
+ gf:{x:840,y:200,t:'Gold Fields',s:'Mine',c:'#174560',d:'Inductions, permits, gate access, drone approval, emergency response, blasting times, haul-road rules.'},
+ sl:{x:180,y:360,t:'Site Lead',s:'Lift Supervisor',c:'#0b7f73',d:'In charge on every lift and the only person giving crane instructions on a tandem lift. Leads the decouple and couple sequence.'},
+ le:{x:180,y:470,t:'Lift Engineer',s:'Appointed person',c:'#0b7f73',d:'Writes and signs lift plans and crane-pad checks. Attends every tandem lift.'},
+ hse:{x:400,y:420,t:'HSE Lead',s:'Can stop any job',c:'#0b7f73',d:'Permits tracker, inductions, toolbox talks, PPE and radio checks, incident reporting to Gold Fields and GENSER.'},
+ el:{x:600,y:420,t:'Electrical Supervisor',s:'Reads the drawings',c:'#0b7f73',d:'Owns the cable board and one-ID system, VT and CT records, tests and test packs. Talks to the GENSER control room.'},
+ lf:{x:820,y:360,t:'Lead Fitter',s:'Mechanical',c:'#0b7f73',d:'Drains, disconnects, caps and tags pipework, fits shipping locks, reinstalls and supports alignment with Solar.'},
+ lg:{x:820,y:470,t:'Logistics Lead',s:'Stores, van, cash',c:'#0b7f73',d:'Tool container, equipment register, radios, van rota, food and water, float custodian.'},
+ cr:{x:500,y:520,t:'Crane hire',s:'Operators, riggers',c:'#6b7c86',d:'Crane-hire supervisor reports to our Site Lead on every lift.'}};
+const E=[['sm','gen'],['sm','ctl'],['sm','sol'],['sm','gf'],['sm','sl'],['sm','hse'],['sm','el'],['sm','lf'],['sm','lg'],['sl','le'],['sl','cr'],['sl','sol'],['el','ctl'],['lf','sol'],['hse','gf'],['lg','gf'],['gen','ctl']];
+let nOn='sm';
+function drawNet(){let h=E.map(([a,b],i)=>`<line class="edge ${nOn===a||nOn===b?'on':''}" x1="${N[a].x}" y1="${N[a].y}" x2="${N[b].x}" y2="${N[b].y}" stroke="#cfd9de" stroke-width="2"/>`).join('');
+ h+=Object.entries(N).map(([k,n])=>{const on=k===nOn,lnk=E.some(([a,b])=>(a===nOn&&b===k)||(b===nOn&&a===k));const w=k==='sm'?190:160;return `<g class="node" data-k="${k}" tabindex="0" role="button" aria-label="${n.t}" transform="translate(${n.x-w/2} ${n.y-30})"><rect width="${w}" height="60" rx="12" fill="${on?n.c:lnk?'#e3f4f0':'#fff'}" stroke="${on?n.c:lnk?'#13a696':'#cfd9de'}" stroke-width="2"/><text x="${w/2}" y="27" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="16" fill="${on?'#fff':'#0f2a3d'}">${n.t}</text><text x="${w/2}" y="46" text-anchor="middle" font-size="13" fill="${on?'#cfe':'#5a6d7b'}">${n.s}</text></g>`}).join('');
+ $('#net').innerHTML=h;const n=N[nOn];const links=E.filter(([a,b])=>a===nOn||b===nOn).map(([a,b])=>N[a===nOn?b:a].t);
+ $('#netD').innerHTML=`<span class="tag">${n.s}</span><h3 style="margin-top:8px">${n.t}</h3><p>${n.d}</p><p class="small" style="margin-top:10px"><b>Talks to:</b> ${links.join(', ')}</p>`}
+$('#net').addEventListener('click',e=>{const g=e.target.closest('.node');if(g){nOn=g.dataset.k;drawNet()}});
+$('#net').addEventListener('keydown',e=>{const g=e.target.closest('.node');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();nOn=g.dataset.k;drawNet();const ng=$(`#net .node[data-k="${nOn}"]`);ng&&ng.focus()}});drawNet();
+
+/* ---------- 14 radio ---------- */
+const CH=[{k:'CH 1',n:'Site operations',c:'#0f2a3d',w:['STEEL 1 Site Manager','STEEL 2 Site Lead','SAFETY 1 HSE Lead','SPARKY 1 Electrical','FITTER 1 Lead Fitter','STORES','MOBILE 1/2 LVs','BUS 1 Crew van']},
+ {k:'CH 2',n:'Lifting only',c:'#0b7f73',w:['LIFT 1 Lift Supervisor','LIFT 2 Crane-hire supervisor','CRANE 1–4 Operators','Signallers']},
+ {k:'CH 3',n:'Convoy',c:'#174560',w:['ESCORT 1/2','Trailer driver','Crossing marshals','STEEL 2 Site Lead']},
+ {k:'MINE',n:'Mine emergency',c:'#f2552c',w:['STEEL 1 Site Manager','SAFETY 1 HSE Lead','STEEL 2 Site Lead']},
+ {k:'GENSER',n:'Control room',c:'#6b7c86',w:['STEEL 1 Site Manager','SPARKY 1 Electrical']}];
+const ALL=[...new Set(CH.flatMap(c=>c.w))];let chOn=0;
+function drawCH(){$('#chs').innerHTML=CH.map((c,i)=>`<button data-i="${i}" aria-pressed="${i===chOn}" style="${i===chOn?`background:${c.c};border-color:${c.c};color:#fff`:''}"><b>${c.k}</b><small>${c.n}</small></button>`).join('');$('#who').innerHTML=ALL.map(w=>`<span class="${CH[chOn].w.includes(w)?'on':''}">${w}</span>`).join('')}
+$('#chs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){chOn=+b.dataset.i;drawCH()}});drawCH();
+
+/* ---------- 15 welfare ---------- */
+const DAY=[[5,'05:00','Hot breakfast at the housing.'],[5.67,'05:40','Van and LV leave. Head count on boarding; water and fruit loaded.'],[6,'06:00','Toolbox talk and Take 5 at the gate. Radio check.'],[10,'10:00','LV 2 restocks water and ice at both sites.'],[11.25,'11:15','Van collects lunch from the caterer.'],[12,'12:00','Lunch in two rotations, in the rest area. Never in the turbine yard.'],[14,'14:00','Second water restock.'],[17.75,'17:45','Head count at the gate, van back to housing.'],[19,'19:00','Hot dinner at the housing. Rest.']];
+let dOn=2;const dx=i=>(i+.5)/DAY.length*100;
+function drawDay(){$('#dayline').querySelectorAll('button').forEach(b=>b.remove());$('#dayline').insertAdjacentHTML('beforeend',DAY.map((d,i)=>`<button data-i="${i}" class="${i===dOn?'on':''}" style="left:${dx(i)}%">${d[1]}</button>`).join(''));$('#sun').style.left=`calc(${dx(dOn)}% - 6px)`;$('#dayD').innerHTML=`<b>${DAY[dOn][1]}</b> · ${DAY[dOn][2]}`}
+$('#dayline').addEventListener('click',e=>{const b=e.target.closest('button');if(b){dOn=+b.dataset.i;drawDay()}});drawDay();
+function drawW(){const n=+$('#wcrew').value;$('#wcrewN').textContent=n+' people';$('#wl').textContent=n*8}
+$('#wcrew').addEventListener('input',drawW);drawW();
+
+/* ---------- 16 plans ---------- */
+const DOCS=[['HSE-012','Lift plan and critical lift checklist','Lifting',['Roles: Appointed Person, Lift Supervisor, signaller per crane','Every crane at 75% of its chart or less at the worst radius','Ground bearing checks, slew limits over running plant','Trial lift: 100 mm, hold 5 minutes','SIMOPS sheet for work next to running units']],
+ ['HSE-001','Risk assessment (WRAC)','Safety',['Both sites and the route, in the WRAC format','5 x 5 matrix; work starts only at Medium or lower','From travel to Tarkwa through to demobilisation','Redone task by task once the scope arrives']],
+ ['PM-003','Mobilisation plan','Planning',['Three rules: 3 working days, induction first, only good kit','Countdown from 35 working days','Checklist with owners and due dates','Lessons from the 3 December visit built in']],
+ ['HSE-004','Pre-start checklists','Vehicles',['AMS format with Hazard A and B','LV, crew van, cranes, lowbed and trailer, forklift','Weekly tracker (HSE-004A)']],
+ ['HSE-008','Radio plan','Comms',['Channels, call signs, phone-free zones','Lost-contact procedure','Frequencies from Gold Fields, licensed with the NCA']],
+ ['HSE-007','Permits tracker','Approvals',['Every approval with lead time and latest submit date','Drone, vehicles, cranes, people, radiography, abnormal load']],
+ ['HSE-005','PPE standard and issue register','Safety',['Two of everything that wears out','Issue signed per person']],
+ ['HSE-006','Tool and equipment tagging','Equipment',['Serial numbers, inspection dates, colour tags','Rigging gear certificates']],
+ ['PM-016','Decommissioning, decoupling and reinstallation plan','Method',['How each unit is shut down, decoupled, lifted, moved and set again','Auxiliaries first, core package lifted whole','Hold points with GENSER and Solar at each stage']],
+ ['ELE-017','Electrical isolation and rewiring plan','Electrical',['Isolation and prove-dead under GENSER permit','One cable ID end to end, with a cable tracker','VT and CT records, tests and hand-over packs']],
+ ['LOG-018','Road move and lowbed transport plan','Transport',['Route between the sites, escorts and crossings','Lowbed loading, lashing and speed limits','Convoy radio on CH 3']],
+ ['PM-020','Plant and equipment maintenance plan','Maintenance',['Daily, weekly and pre-use checks for cranes, vehicles and tools','Defect reporting and tag-out','Service records kept on site']],
+ ['HSE-019','Emergency response plan','Emergency',['Mine emergency channel and muster points','Medical, fire, gas release and dropped-load response','Contacts and drills']],
+ ['HSE-021','HSE management plan and site induction','Safety',['Roles, rules and stop-work authority','In-house induction before mobilisation','Inspections, audits and reporting']],
+ ['HSE-015','Weekly pre-start checklist booklet','Vehicles',['Printable booklet, one page per machine per week','LV, crew van, crane, lowbed and forklift']],
+ ['PM-002','Organisation and roles','People',['Posts, duties and minimum competence','10 to 15 for the move, about 25 + 8 night for full scope']],
+ ['LOG-010','Housing, logistics and welfare','Welfare',['Housing scorecard','Meals, water, van rota','Medical and emergency contacts']],
+ ['PM-009','Daily progress report','Reporting',['Progress, people, plant, safety, issues, tomorrow','Sent to GENSER by 18:00','Daily tracker (PM-009A)']],
+ ['HSE-013','Toolbox talk, JHA and incident report','Safety',['Daily toolbox record','Job hazard analysis','Incident and near-miss form']],
+ ['PM-014','Management of change','Control',['Any change to method, crane or sequence is assessed and signed before it happens']]];
+let docOn=0;
+function drawDocs(){$('#docs').innerHTML=DOCS.map((d,i)=>`<button data-i="${i}" aria-pressed="${i===docOn}"><span class="tag ${i===docOn?'':'nv'}">${d[2]}</span>${d[1]}<small>SCT-GPT-${d[0]}</small></button>`).join('');const d=DOCS[docOn];$('#docD').innerHTML=`<span class="tag">SCT-GPT-${d[0]} · Rev 0 draft</span><h3 style="margin-top:8px">${d[1]}</h3><ul>${d[3].map(x=>`<li>${x}</li>`).join('')}</ul><p class="small" style="margin-top:10px">Available to GENSER on request.</p>`}
+$('#docs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){docOn=+b.dataset.i;drawDocs()}});drawDocs();
+
+/* ---------- 17 gantt, 18 scope, 19 price ---------- */
+const U=[['Unit 1','Titan 130',0,8.22],['Unit 2','Mars 100',8.39,15.36],['Unit 3','Mars 100',15.53,23.03],['Unit 4','Mars 100',23.2,30.36],['Unit 5','Titan 130',30.53,37.38],['Unit 6','Titan 130',37.54,44.38]];const MX=46;
+$('#gantt').innerHTML=U.map((u,i)=>`<div class="r"><span><b>${u[0]}</b> <span class="small">${u[1]}</span></span><div class="bar"><i style="left:${u[2]/MX*100}%;width:${(u[3]-u[2])/MX*100}%;background:${u[1][0]=='T'?'var(--navy2)':'var(--teal)'};transition-delay:${i*.15}s">${(u[3]-u[2]).toFixed(1)} days</i><span class="tgt" style="left:${20/MX*100}%"></span></div></div>`).join('')+`<div class="r"><span></span><div class="small" style="display:flex;justify-content:space-between"><span>11 Jan</span><span style="color:var(--hv)">20-day target</span><span>24 Feb</span></div></div>`;
+const WP=[['WP0','Mobilisation, engineering, permits','Ours'],['WP1–3','Lifting, transport, units and auxiliaries','Ours'],['WP4','Mechanical piping and tie-ins','Likely ours'],['WP5','Gas line, RMS and tanks','To confirm'],['WP6','Cables: disconnect, pull, terminate, test','Likely ours'],['WP7','Substation and MV switchgear','Unclear'],['WP8','13 containers, balance of plant','To confirm'],['WP9','Testing and commissioning support','Split with Solar'],['WP10','Old-site clearance','Option']];
+$('#wp').innerHTML=WP.map(w=>`<div class="card" style="display:flex;gap:10px;align-items:center;padding:10px 12px"><b style="font-family:Archivo;color:#fff;min-width:52px">${w[0]}</b><span style="color:#d5e4eb">${w[1]}</span><span class="tag ${w[2]=='Unclear'?'hv':w[2].startsWith('Ours')?'':'nv'}" style="margin-left:auto">${w[2]}</span></div>`).join('');
+
+/* ---------- deck nav ---------- */
+let slides=[],cur=0;const hooks={};
+function buildDots(){slides=$$('.slide').filter(s=>getComputedStyle(s).display!=='none');$('#dots').innerHTML=slides.map((s,i)=>`<a href="#${s.id}" data-i="${i}" title="${esc(s.dataset.t)}" aria-label="Go to ${esc(s.dataset.t)}"></a>`).join('');mark()}
+function mark(){$$('#dots a').forEach((a,i)=>a.classList.toggle('on',i===cur));$('#count').textContent=(cur+1)+' / '+slides.length;const s=slides[cur];if(s){s.classList.add('seen');$$('video').forEach(v=>{if(s.contains(v)&&!lb.contains(v)){v.play&&v.play().catch(()=>{})}else if(!lb.contains(v))v.pause()});(hooks[s.id]||[]).forEach(f=>f())}window.dispatchEvent(new CustomEvent('slide',{detail:s}))}
+function go(i,smooth=true){cur=Math.max(0,Math.min(slides.length-1,i));deck.scrollTo({left:slides[cur].offsetLeft,behavior:smooth&&!RED?'smooth':'auto'});mark()}
+let st=null;deck.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{const i=Math.round(deck.scrollLeft/deck.clientWidth);if(i!==cur&&slides[i]){cur=i;mark()}},60)},{passive:true});
+$('#dots').addEventListener('click',e=>{const a=e.target.closest('a');if(a){e.preventDefault();go(+a.dataset.i)}});
+$('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);
+document.addEventListener('keydown',e=>{if(lb.classList.contains('on')){if(e.key==='Escape')closeLB();return}if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)&&e.target.type!=='range')return;if(e.target.type==='range'&&/Arrow/.test(e.key))return;if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur-1)}});
+$('#fs').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+addEventListener('resize',()=>go(cur,false));
+buildDots();
+const h0=location.hash.slice(1);const hi=slides.findIndex(s=>s.id===h0);if(hi>0)setTimeout(()=>go(hi,false),50);
+
+/* ---------- small 2D animation loop (map) ---------- */
+let t2=0;(function anim(ts){t2=ts/1000;const s=slides[cur];if(s&&s.id==='s-map'&&dL){if(mapL==='drone'){const p=dP.getPointAtLength((t2*90)%dL);dD.setAttribute('transform',`translate(${p.x} ${p.y})`)}if(mapL==='cranes'){const k=(t2/8)%1,q=rP.getPointAtLength(rL*(k<.5?k*2:2-k*2));tr.setAttribute('transform',`translate(${q.x} ${q.y})`)}}if(!RED)requestAnimationFrame(anim)})(0);
+
+/* ================= 3D ================= */
+if(!window.THREE){$$('.stage').forEach(s=>s.insertAdjacentHTML('beforeend','<div class="nogl">The 3D needs an internet connection to load.<br>The rest of the deck works offline.</div>'))}else{
+const T=THREE;
+function makeR(stage){const r=new T.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,2));r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;r.outputEncoding=T.sRGBEncoding;stage.prepend(r.domElement);return r}
+function lights(sc,s=40){sc.add(new T.HemisphereLight(0xeaf6ff,0x2a3a40,.85));const d=new T.DirectionalLight(0xfff3e0,1.05);d.position.set(s*.5,s*.9,s*.35);d.castShadow=true;d.shadow.mapSize.set(2048,2048);const c=d.shadow.camera;c.left=-s;c.right=s;c.top=s;c.bottom=-s;c.far=s*4;d.shadow.bias=-.0005;sc.add(d)}
+const M=(c,o={})=>new T.MeshStandardMaterial(Object.assign({color:c,roughness:.6,metalness:.15},o));
+function box(w,h,d,m,x=0,y=0,z=0){const g=new T.Mesh(new T.BoxGeometry(w,h,d),m);g.position.set(x,y,z);g.castShadow=g.receiveShadow=true;return g}
+function cyl(rt,rb,h,m,x=0,y=0,z=0,s=28){const g=new T.Mesh(new T.CylinderGeometry(rt,rb,h,s),m);g.position.set(x,y,z);g.castShadow=g.receiveShadow=true;return g}
+function grp(...a){const g=new T.Group();a.forEach(o=>g.add(o));return g}
+const C={beige:M(0xddd4bf),beige2:M(0xcfc5ad),grey:M(0x8f9a9f,{metalness:.5,roughness:.45}),dark:M(0x3a4850,{metalness:.5}),steel:M(0x9aa6ab,{metalness:.6,roughness:.4}),blue:M(0x1f5fbf),teal:M(0x13a696),yel:M(0xe7b416),orange:M(0xf2552c),red:M(0xc8322a),blk:M(0x1a2228),white:M(0xf1f1ec),cop:M(0xb87333,{metalness:.7,roughness:.35}),glass:M(0x9fd3ff,{roughness:.2,metalness:.1})};
+function louvres(w,h,n,m){const g=new T.Group();for(let i=0;i<n;i++){const b=box(w,.06,.12,m,0,-h/2+(i+.5)*h/n,0);b.rotation.x=.5;g.add(b)}return g}
+function rail(len,m){const g=new T.Group();g.add(box(len,.06,.06,m,0,1.05,0));g.add(box(len,.05,.05,m,0,.55,0));for(let i=0;i<=Math.round(len/1.5);i++)g.add(box(.06,1.1,.06,m,-len/2+i*len/Math.round(len/1.5),.55,0));return g}
+function ladder(h,m){const g=new T.Group();g.add(box(.06,h,.06,m,-.25,h/2,0));g.add(box(.06,h,.06,m,.25,h/2,0));for(let i=1;i<h/.3;i++)g.add(box(.5,.04,.04,m,0,i*.3,0));return g}
+
+/* ---- unit viewer ---- */
+const tSt=$('#tStage'),tR=makeR(tSt),tS=new T.Scene(),tC=new T.PerspectiveCamera(36,1,.1,500);lights(tS,26);
+const tO=new T.OrbitControls(tC,tR.domElement);tO.enableDamping=true;tO.target.set(0,3,0);tO.maxPolarAngle=1.48;tO.minDistance=10;tO.maxDistance=120;tO.autoRotate=!RED;tO.autoRotateSpeed=.5;
+tR.domElement.addEventListener('pointerdown',()=>{tO.autoRotate=false});
+const gnd=new T.Mesh(new T.CircleGeometry(60,64),M(0x5f6b62,{roughness:1,metalness:0}));gnd.rotation.x=-Math.PI/2;gnd.receiveShadow=true;tS.add(gnd);
+const grav=box(30,.2,18,M(0x9a9c94,{roughness:1,metalness:0}),0,.1,0);tS.add(grav);
+const tU=new T.Group();tS.add(tU);
+let P=[],picks=[],unit='titan',sel=null,coreG=null,walls=[],hook=null;
+const TY={titan:{name:'Titan 130',L:14.6,W:3.4,H:3.9,sr:1.35,sh:11},mars:{name:'Mars 100',L:13,W:3.1,H:3.6,sr:1.05,sh:9}};
+function addP(id,name,ord,vec,info,obj,isCore){obj.userData.base=obj.position.clone();P.push({id,name,ord,vec:new T.Vector3(...vec),info,obj,k:0,goal:0,core:!!isCore});obj.traverse(m=>{if(m.isMesh){m.userData.pid=id;picks.push(m);m.material=m.material.clone()}});tU.add(obj)}
+function build(){tU.clear();P=[];picks=[];walls=[];sel=null;const u=TY[unit],L=u.L,W=u.W,H=u.H,top=.5+H;const isT=unit==='titan';
+ // CORE: skid + enclosure + internals, one group
+ const core=new T.Group();core.add(box(L,.5,W+.3,C.dark,0,.25,0));
+ const inner=new T.Group();
+ const gen=cyl(W*.34,W*.34,L*.3,C.white,-L*.3,.5+H*.42,0);gen.rotation.z=Math.PI/2;inner.add(gen);
+ inner.add(box(1.4,1.6,1.6,C.grey,-L*.1,.5+1,0));
+ const comp=cyl(W*.22,W*.3,L*.22,C.steel,L*.08,.5+H*.45,0);comp.rotation.z=Math.PI/2;inner.add(comp);
+ const comb=cyl(W*.36,W*.36,.8,C.cop,L*.22,.5+H*.45,0);comb.rotation.z=Math.PI/2;inner.add(comb);
+ const turb=cyl(W*.32,W*.24,L*.12,C.grey,L*.32,.5+H*.45,0);turb.rotation.z=Math.PI/2;inner.add(turb);
+ core.add(inner);
+ const wm=C.beige.clone();wm.transparent=true;
+ const wl=[box(L*.97,H,.08,wm,0,.5+H/2,W/2),box(L*.97,H,.08,wm,0,.5+H/2,-W/2),box(.08,H,W,wm,L*.485,.5+H/2,0),box(.08,H,W,wm,-L*.485,.5+H/2,0),box(L*.98,.14,W+.2,C.beige2,0,top+.07,0)];
+ wl.forEach(w=>{core.add(w);walls.push(w)});
+ for(const z of[-1,1])for(const x of[-.3,0,.28]){const d=box(1.1,2.1,.05,C.beige2,L*x,1.6,z*(W/2+.05));core.add(d);walls.push(d)}
+ for(let i=0;i<Math.round(L/1.2);i++)for(const z of[-1,1]){const r=box(.05,H*.95,.04,C.beige2,-L*.48+i*1.2,.5+H/2,z*(W/2+.03));core.add(r);walls.push(r)}
+ addP('core',`${u.name} core package: turbine, gearbox and generator on one skid`,isT?9:12,[0,0,0],`Not dismantled. Rotor locked, shipping brackets fitted, rigged at the OEM lifting points and lifted whole in tandem. About 82 to 87 t.`,core,true);coreG=core;
+ // AUXILIARIES
+ const n=(()=>{let i=0;return()=>++i})();
+ // stack sections
+ const sx=L/2+2.4,secH=u.sh/3;
+ for(let s=2;s>=0;s--){const sec=grp(cyl(u.sr,u.sr,secH,isT?C.grey:C.white,0,secH/2,0),cyl(u.sr*1.06,u.sr*1.06,.14,C.dark,0,.07,0),cyl(u.sr*1.06,u.sr*1.06,.14,C.dark,0,secH-.07,0));if(s===2)sec.add(cyl(u.sr*1.12,u.sr,.4,C.dark,0,secH+.2,0));sec.position.set(sx,.2+s*secH,0);addP('stk'+s,`Exhaust stack, section ${3-s}`,3-s,[3+s,1.5+s*1.2,0],'Stack comes off first, top section down, split at the flanges and lifted by the support crane.',sec)}
+ const exd=grp(box(2.6,1.9,W*.8,isT?C.grey:C.beige2,0,0,0));exd.position.set(L/2+.6,.5+H*.55,0);addP('exd','Exhaust duct and expansion joint',4,[2.5,1,0],'Unbolted from the collector and the stack base. Gaskets replaced on reassembly.',exd);
+ if(isT){
+  // elevated inlet filter house on a steel frame with ladder and handrail (as on site)
+  const fr=new T.Group();const fh=4.2,fy=top+.2;[[-2.6,-2],[2.6,-2],[-2.6,2],[2.6,2]].forEach(([x,z])=>fr.add(box(.25,fh,.25,C.beige2,x,fh/2,z)));fr.add(box(5.6,.25,4.4,C.beige2,0,fh,0));fr.add(box(5.6,.06,4.4,C.steel,0,fh+.15,0));
+  const r1=rail(5.4,C.steel);r1.position.set(0,fh+.15,2.15);fr.add(r1);const r2=rail(4.2,C.steel);r2.rotation.y=Math.PI/2;r2.position.set(2.75,fh+.15,0);fr.add(r2);
+  const ld=ladder(fh,C.steel);ld.position.set(-2.4,0,2.3);fr.add(ld);fr.position.set(-1.2,0,-W/2-2.4);addP('frm','Filter support frame, platform and ladder',6,[0,0,-4],'Steel frame, platform, handrail and ladder. Unbolted once the filter house is off.',fr);
+  const fl=new T.Group();fl.add(box(5,2.8,3.6,C.beige,0,1.4,0));const hood=box(5.1,1.6,1.2,C.beige2,0,1.6,2.2);hood.rotation.x=-.35;fl.add(hood);const lv=louvres(4.6,1.3,9,C.dark);lv.position.set(0,1.5,2.82);fl.add(lv);fl.add(cyl(.45,.45,1.1,C.blue,-1.4,3.35,-.6));fl.add(box(.9,.7,.7,C.blue,-.6,3.15,-.6));
+  fl.position.set(-1.2,4.6,-W/2-2.4);addP('fil','Inlet air filter house',5,[0,4,-3],'Large filter house on the raised platform beside the package. Lifted off in one piece by the support crane; inlet blanked against dust and rain.',fl);
+  const du=grp(box(2,1.2,2.6,C.beige2,0,0,0));du.position.set(-1.2,top+.9,-W/2+.2);addP('duct','Inlet duct into the enclosure',7,[0,2.5,-2],'Transition duct from the filter house into the compressor inlet. Both ends blanked.',du);
+ }else{
+  // Mars: tall vertical stacked inlet tower and silencer, as seen on site
+  const tw=new T.Group();for(let i=0;i<4;i++){tw.add(box(2.4,1.6,2.4,i%2?C.beige:C.beige2,0,.8+i*1.62,0))}tw.add(box(2.7,.25,2.7,C.beige2,0,6.6,0));tw.position.set(-L*.15,0,-W/2-2.2);addP('fil','Inlet filter tower (stacked modules)',5,[0,0,-4],'Vertical inlet filter tower, lifted off module by module from the top.',tw);
+  const du=grp(box(2.2,1.2,2.2,C.beige2,0,0,0));du.position.set(-L*.15,top-.6,-W/2-.4);addP('duct','Inlet duct',6,[0,2,-2],'Short duct from the tower into the enclosure. Blanked both ends.',du);
+  const sil=grp(cyl(.7,.7,4.5,C.white,0,2.25,0),cyl(.75,.75,.12,C.dark,0,4.5,0));sil.position.set(L*.12,0,-W/2-2);addP('sil','Ventilation silencer',7,[0,0,-4.5],'Enclosure ventilation silencer on its own stand.',sil);
+ }
+ // coolers
+ const nC=isT?1:2;for(let k=0;k<nC;k++){const co=new T.Group();const cw=isT?5.4:4.2;co.add(box(cw,1.2,2.4,C.beige,0,1.9,0));for(let i=0;i<Math.round(cw*2.5);i++)co.add(box(.05,1.1,2.42,C.steel,-cw/2+(i+.5)*cw/Math.round(cw*2.5),1.9,0));for(const s of[-1,1])co.add(cyl(.8,.8,.16,C.blk,s*cw/4,2.6,0,22));for(const x of[-1,1])for(const z of[-1,1])co.add(box(.14,1.3,.14,C.steel,x*(cw/2-.1),.65,z*1.1));
+  co.position.set(isT?-1:(k?-3.2:2.2),0,W/2+3);addP('cool'+k,nC>1?`Lube oil cooler ${k+1}`:'Lube oil cooler',8+k,[k?-2:2,0,4],'Fin-fan cooler on its own frame. Oil drained, lines capped and tagged at both ends, lifted as one piece.',co)}
+ // electrical aux
+ const pn=isT?2:4;const pg=new T.Group();for(let i=0;i<pn;i++){pg.add(box(.85,2.1,.65,C.beige2,i*.9,1.05,0));pg.add(box(.5,.08,.02,C.teal,i*.9,1.7,.33))}pg.position.set(-L*.45,0,W/2+3);addP('pan',isT?'Unit control panels':'Control, MCC and auxiliary panels',isT?10:10,[-3,0,3],isT?'Disconnected after isolation and cable tagging.':'Mars units carry more panels and wiring. Every terminal photographed and every cable tagged at both ends before disconnection.',pg);
+ if(!isT){const vt=new T.Group();vt.add(box(1.5,1.9,1.1,C.beige,0,.95,0));vt.add(box(.6,.4,.02,C.yel,0,1.5,.56));for(let i=0;i<3;i++)vt.add(cyl(.1,.14,.6,C.cop,-.45+i*.45,2.2,0,12));vt.position.set(L*.18,0,W/2+2.6);addP('vt','VT cubicle (voltage transformers)',11,[1,0,4],'Generator voltage transformers. Ratios, polarity and wiring recorded; tested again on reinstallation.',vt);
+  const ct=new T.Group();ct.add(box(1.3,1.6,1,C.beige,0,.8,0));ct.add(box(.6,.4,.02,C.yel,0,1.2,.51));ct.position.set(L*.3,0,W/2+2.6);addP('ct','CT cubicle (current transformers)',11,[2,0,4],'Current transformers for generator protection and metering. Same records and tests as the VTs.',ct);
+  const bat=grp(box(1.2,1.5,.8,C.dark,0,.75,0));bat.position.set(-L*.47,0,-W/2-2.2);addP('bat','Battery and charger cabinet',10,[-3,0,-2],'DC supply for controls. Batteries isolated and moved upright.',bat)}
+ const ngr=grp(box(1.2,1.5,1,C.beige2,0,1.05,0),box(1,.3,.8,C.steel,0,.15,0));ngr.position.set(L*.42,0,W/2+2.6);addP('ngr','Neutral grounding resistor',isT?10:10,[2,0,3],'Isolated and proved dead, disconnected, lifted by the support crane.',ngr);
+ const fs=new T.Group();fs.add(box(1.4,1.9,.7,C.red,0,.95,0));for(let i=0;i<3;i++)fs.add(cyl(.13,.13,1.2,C.red,-.45+i*.45,.85,.5,12));fs.position.set(-L*.2,0,-W/2-(isT?5.2:1.2));addP('fire','Fire suppression cabinet',isT?8:9,[-1,0,-3],'Disarmed under permit with GENSER before any work in the enclosure.',fs);
+ // cable trays (more on Mars)
+ const ct=new T.Group();const nt=isT?2:5;for(let i=0;i<nt;i++){ct.add(box(L*.6,.07,.32,C.steel,0,.12,i*.4));ct.add(box(L*.6,.05,.2,i%2?C.blk:C.orange,0,.18,i*.4))}ct.position.set(-L*.05,0,W/2+.5);addP('cab',isT?'Cable runs':'Cable runs (many more)',isT?10:11,[0,0,1.5],'Power, control, instrument and fibre cables. Tagged at both ends, disconnected, and re-pulled to the new site with the same IDs.',ct);
+ // hook + slings (for core lift)
+ hook=new T.Group();const hb=box(.8,1,.8,C.yel,0,0,0);hook.add(hb);const sl=new T.LineSegments(new T.BufferGeometry().setFromPoints([new T.Vector3(0,-.5,0),new T.Vector3(-L*.42,-(top+.5),-W/2),new T.Vector3(0,-.5,0),new T.Vector3(L*.42,-(top+.5),-W/2),new T.Vector3(0,-.5,0),new T.Vector3(-L*.42,-(top+.5),W/2),new T.Vector3(0,-.5,0),new T.Vector3(L*.42,-(top+.5),W/2)]),new T.LineBasicMaterial({color:0xffffff}));hook.add(sl);hook.position.set(0,top+6,0);hook.visible=false;tS.add(hook);
+ P.sort((a,b)=>a.ord-b.ord);setInside($('#bIn').getAttribute('aria-pressed')==='true');drawList();marks();cap();
+ tC.position.set(isT?24:22,14,isT?24:22);tO.target.set(0,3,0)}
+function setInside(on){$('#bIn').setAttribute('aria-pressed',on);walls.forEach(w=>{w.material.opacity=on?.12:1;w.material.transparent=on;w.material.depthWrite=!on})}
+function drawList(){$('#plist').innerHTML=P.map(p=>`<button data-id="${p.id}" class="${p.id===sel?'on':''} ${p.core?'core':''}"><i>${p.core?'★':p.ord}</i>${esc(p.name)}</button>`).join('')}
+function marks(){$('#marks').innerHTML=P.map(p=>`<button class="mk ${p.core?'core':''} ${p.id===sel?'on':''}" data-id="${p.id}" aria-label="${esc(p.name)}">${p.core?'Moves whole':p.ord}</button>`).join('')}
+function cap(){const u=TY[unit];if(!sel){$('#tCap').innerHTML=unit==='titan'?`<b>Titan 130.</b> Bigger package. Raised filter house on a steel platform, tall grey stack, one large cooler, few panels.`:`<b>Mars 100.</b> Smaller package but busier: filter tower, silencer, two coolers, VT and CT cubicles, battery cabinet and many more cables.`;return}const p=P.find(x=>x.id===sel);$('#tCap').innerHTML=`<b>${p.core?'Last':'Step '+p.ord}: ${esc(p.name)}.</b> ${esc(p.info)}`}
+function select(id){sel=id;picks.forEach(m=>{const on=sel&&m.userData.pid===sel;if(m.material.emissive){m.material.emissive.setHex(on?0xf2552c:0);m.material.emissiveIntensity=on?.4:0}});drawList();marks();cap()}
+$('#plist').addEventListener('click',e=>{const b=e.target.closest('button');if(b){select(b.dataset.id);tO.autoRotate=false}});
+$('#marks').addEventListener('click',e=>{const b=e.target.closest('button');if(b){select(b.dataset.id);tO.autoRotate=false}});
+const ray=new T.Raycaster(),mv=new T.Vector2();let dn=null;
+tR.domElement.addEventListener('pointerdown',e=>dn=[e.clientX,e.clientY]);
+tR.domElement.addEventListener('pointerup',e=>{if(!dn||Math.hypot(e.clientX-dn[0],e.clientY-dn[1])>6)return;const r=tR.domElement.getBoundingClientRect();mv.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(mv,tC);const h=ray.intersectObjects(picks,false)[0];select(h?h.object.userData.pid:null)});
+let seqT=null;function stopSeq(){clearTimeout(seqT);seqT=null}
+function setUnit(u){stopSeq();unit=u;$('#bTitan').setAttribute('aria-pressed',u==='titan');$('#bMars').setAttribute('aria-pressed',u==='mars');$('#ex').value=0;build()}
+$('#bTitan').onclick=()=>setUnit('titan');$('#bMars').onclick=()=>setUnit('mars');
+$('#bIn').onclick=()=>setInside($('#bIn').getAttribute('aria-pressed')!=='true');
+$('#ex').addEventListener('input',e=>{stopSeq();const v=+e.target.value/100;P.forEach(p=>{if(!p.core)p.goal=v});P.find(p=>p.core).goal=0});
+$('#bReset').onclick=()=>{stopSeq();P.forEach(p=>p.goal=0);$('#ex').value=0;select(null)};
+$('#bOrder').onclick=()=>{stopSeq();tO.autoRotate=false;P.forEach(p=>p.goal=0);let i=0;const run=()=>{if(i>=P.length){seqT=null;return}const p=P[i++];p.goal=1;select(p.id);seqT=setTimeout(run,p.core?4000:1500)};run()};
+const tmp=new T.Vector3(),bb=new T.Box3();
+function updUnit(){P.forEach(p=>{p.k+=(p.goal-p.k)*.08;const o=p.obj;if(p.core){o.position.copy(o.userData.base);o.position.y+=p.k*3.2;o.position.x+=p.k*0;}else{const e=p.k;o.position.copy(o.userData.base).addScaledVector(p.vec,e*1.3);o.position.y+=Math.sin(Math.min(1,e)*Math.PI)*2.2}});
+ const c=P.find(p=>p.core);if(c&&hook){hook.visible=c.k>.02||c.goal>0;hook.position.y=TY[unit].H+.5+6+c.k*3.2}
+ const r=tR.domElement.getBoundingClientRect();const ms=$$('#marks .mk');P.forEach((p,i)=>{bb.setFromObject(p.obj);bb.getCenter(tmp);tmp.y=bb.max.y+.4;if(p.core)tmp.set(p.obj.position.x,bb.max.y+.6,p.obj.position.z);tmp.project(tC);const m=ms[i];if(!m)return;const vis=tmp.z<1;m.style.display=vis?'':'none';m.style.left=((tmp.x+1)/2*r.width)+'px';m.style.top=((1-tmp.y)/2*r.height)+'px'})}
+build();
+
+/* ---- lift clip ---- */
+const lSt=$('#lStage'),lR=makeR(lSt),lS=new T.Scene(),lC=new T.PerspectiveCamera(34,1,.1,800);lights(lS,70);lS.fog=new T.Fog(0x0b1e2b,260,700);
+const lO=new T.OrbitControls(lC,lR.domElement);lO.enableDamping=true;lO.maxPolarAngle=1.42;lO.minDistance=20;lO.maxDistance=300;
+const g2=new T.Mesh(new T.PlaneGeometry(400,260),M(0x55654a,{roughness:1,metalness:0}));g2.rotation.x=-Math.PI/2;g2.receiveShadow=true;lS.add(g2);
+const pad=(w,d,x,z,c)=>{const p=box(w,.25,d,M(c,{roughness:1,metalness:0}),x,.12,z);lS.add(p)};pad(46,34,-40,0,0x8d9290);pad(46,34,40,0,0xa58f6c);
+const road=new T.Mesh(new T.PlaneGeometry(40,8),M(0x6e6253,{roughness:1,metalness:0}));road.rotation.x=-Math.PI/2;road.position.set(0,.14,12);road.receiveShadow=true;lS.add(road);
+for(let i=-18;i<=18;i+=4)lS.add(box(1.6,.02,.2,M(0xffffff),i,.16,12));
+// slope behind new site
+
+// old site running units
+function miniUnit(x,z,run){const g=new T.Group();g.add(box(13,4,3.2,M(0xddd4bf),0,2.3,0));g.add(box(13.2,.4,3.4,M(0x3a4850),0,.2,0));g.add(cyl(1.1,1.1,9,M(0x8f9a9f),7.6,4.5,0));g.add(box(4,3,3,M(0xcfc5ad),-1,6,0));g.position.set(x,0,z);lS.add(g);return g}
+miniUnit(-44,-11);miniUnit(-28,-11);
+for(const x of[30,48])for(const z of[-9,3]){const f=box(13,.6,3.5,M(0xbfc6c8),x,.4,z);lS.add(f)}
+lS.add(box(13,.6,3.5,M(0xbfc6c8),-40,.4,3));
+for(const x of[30,48])miniUnit(x,-9);
+const pk=new T.Group();pk.add(box(13,4,3.2,M(0xddd4bf),0,2.4,0));pk.add(box(13.2,.4,3.4,M(0x3a4850),0,.2,0));pk.add(box(1,2,.05,M(0x13a696),-3,1.6,1.62));lS.add(pk);
+// laydown of aux parts at old site
+for(let i=0;i<3;i++)lS.add(cyl(1.1,1.1,3,M(0x8f9a9f),-56+i*3,1.5,8));lS.add(box(4,2.8,3,M(0xcfc5ad),-56,1.4,14));
+// trailer
+const trl=new T.Group();trl.add(box(15,.5,3.4,M(0x2c3a42,{metalness:.5}),0,1.1,0));for(let i=0;i<8;i++)for(const s of[-1,1]){const w=cyl(.45,.45,.5,M(0x111111),-6.5+i*1.85,.45,s*1.5,16);w.rotation.x=Math.PI/2;trl.add(w)}
+trl.add(box(3.4,3,3.2,M(0xf2552c),9.5,2,0));trl.add(box(.1,1,2.6,C.glass,11.21,2.8,0));const bcn=new T.Mesh(new T.SphereGeometry(.25,12,8),new T.MeshBasicMaterial({color:0xffa500}));bcn.position.set(9.5,3.7,0);trl.add(bcn);lS.add(trl);
+const lv=new T.Group();lv.add(box(4.4,1.7,2,M(0xffffff),0,1.2,0));const lvc=new T.Mesh(new T.SphereGeometry(.22,10,8),new T.MeshBasicMaterial({color:0xffa500}));lvc.position.set(0,2.2,0);lv.add(lvc);lv.add(box(.05,3,.05,M(0xf2552c),-2,3.2,.8));lS.add(lv);
+function label(txt,x,y,z,col='#7fe0d2'){const c=document.createElement('canvas');c.width=512;c.height=110;const g=c.getContext('2d');g.fillStyle='rgba(10,27,39,.88)';g.fillRect(0,0,512,110);g.fillStyle=col;g.font='800 52px Archivo, sans-serif';g.fillText(txt,22,72);const tx=new T.CanvasTexture(c);const s=new T.Sprite(new T.SpriteMaterial({map:tx,depthTest:false}));s.scale.set(15,3.2,1);s.position.set(x,y,z);lS.add(s);return s}
+label('OLD SITE',-40,24,-22);label('NEW SITE',40,24,-22);
+function crane(x,z,size,col,name){const g=new T.Group();g.position.set(x,0,z);g.add(box(size,1.6,3.2,M(col),0,1.3,0));for(let i=0;i<4;i++)for(const s of[-1,1]){const w=cyl(.6,.6,.5,M(0x111111),-size/2+.9+i*(size-1.8)/3,.6,s*1.6,14);w.rotation.x=Math.PI/2;g.add(w)}
+ for(const sx of[-1,1])for(const sz of[-1,1]){g.add(box(.4,.3,4,M(col),sx*size*.4,.4,sz*2.6));g.add(box(1.4,.15,1.4,M(0x5a3b1e),sx*size*.4,.08,sz*4.4))}
+ const up=new T.Group();up.position.y=2.1;g.add(up);up.add(box(4,1.8,2.8,M(col),-1,.9,0));up.add(box(1.6,1.8,2.8,M(0x333c42),-3.6,.9,0));up.add(box(1.4,1.4,1,M(0x23323c),1.4,.7,1.5));
+ const bp=new T.Group();bp.position.set(1,1.6,0);up.add(bp);const BL=size*2.7;bp.add(box(BL,.8,.8,M(0xf2b51c),BL/2,0,0));bp.add(box(BL*.6,.5,.5,M(0xd99e14),BL*.3,.5,0));
+ const line=new T.Line(new T.BufferGeometry().setFromPoints([new T.Vector3(),new T.Vector3()]),new T.LineBasicMaterial({color:0xffffff}));lS.add(line);
+ const hk=box(.7,.9,.7,M(0xf2552c));lS.add(hk);lS.add(g);label(name,x,16+size*.6,z,'#f2b51c');return{g,up,bp,BL,line,hk}}
+const CA=crane(-52,-20,7.5,0xf2b51c,'A · 300 t'),CC=crane(-24,-22,5.5,0xe7d36a,'C · support'),CB=crane(54,-21,7.5,0xf2b51c,'B · 300 t');
+function aim(c,tg,on){const dx=tg.x-c.g.position.x,dz=tg.z-c.g.position.z;const yaw=Math.atan2(-dz,dx);c.up.rotation.y=yaw;const r=Math.max(4,Math.hypot(dx,dz)-1);const el=Math.acos(Math.min(.98,r/c.BL));c.bp.rotation.z=el;const tip=new T.Vector3(1+c.BL*Math.cos(el),3.7+c.BL*Math.sin(el),0).applyAxisAngle(new T.Vector3(0,1,0),yaw).add(c.g.position);const hp=on?tg.clone().setY(tg.y+.6):tip.clone().setY(Math.max(6,tip.y-8));c.hk.position.copy(hp);c.line.geometry.setFromPoints([tip,hp.clone().setY(hp.y+.45)])}
+const OLD=new T.Vector3(-40,.7,3),TR1=new T.Vector3(-18,1.35,12),TR2=new T.Vector3(18,1.35,12),NEW=new T.Vector3(39,.7,3);
+const lerp=(a,b,k)=>a.clone().lerp(b,k),ease=k=>k<.5?2*k*k:1-((-2*k+2)**2)/2,cl=k=>Math.max(0,Math.min(1,k));
+const CAPS=[[0,'<b>1 · Prepare.</b> GENSER shuts down and isolates the unit. Stack, filter house, coolers and panels are already off. Rotor locked, shipping brackets on.'],[.12,'<b>2 · Tandem lift.</b> Crane A (300 t) and Crane C (support) lift the core package at the OEM lifting points. Trial lift first.'],[.33,'<b>3 · Onto the trailer.</b> Set on the hydraulic trailer, lashed and checked by the Lift Supervisor.'],[.4,'<b>4 · Move under escort.</b> Escort LV with beacon leads at walking pace, CH 3 open, daylight only.'],[.64,'<b>5 · Lift at the new site.</b> Crane B (300 t) picks from the trailer and slews over the accepted foundation.'],[.84,'<b>6 · Set and reconnect.</b> Set, aligned with Solar, grouted. Auxiliaries and cables go back on.']];
+let lt=0,lPlay=!RED;$('#lPlay').textContent=lPlay?'Pause':'Play';
+function pose(t){let p,h1=false,h3=false;
+ if(t<.12){p=OLD.clone();h1=t>.07}else if(t<.33){const k=ease(cl((t-.12)/.21)),a=OLD.clone().setY(7),b=TR1.clone().setY(7);p=k<.3?lerp(OLD,a,k/.3):k<.75?lerp(a,b,(k-.3)/.45):lerp(b,TR1,(k-.75)/.25);h1=true}
+ else if(t<.4){p=TR1.clone();h1=t<.36}else if(t<.64){p=lerp(TR1,TR2,ease(cl((t-.4)/.24)))}
+ else if(t<.84){const k=ease(cl((t-.64)/.2)),a=TR2.clone().setY(7),b=NEW.clone().setY(7);p=k<.25?lerp(TR2,a,k/.25):k<.75?lerp(a,b,(k-.25)/.5):lerp(b,NEW,(k-.75)/.25);h3=true}else{p=NEW.clone();h3=t<.9}
+ if(t>=.6&&t<.64)h3=true;
+ pk.position.copy(p);pk.position.y-=.7;
+ const tp=t<.4?TR1:t<.64?lerp(TR1,TR2,ease(cl((t-.4)/.24))):TR2;trl.position.set(tp.x,0,tp.z);lv.position.set(tp.x+19,0,tp.z);lv.visible=t>.36&&t<.7;
+ const top=pk.position.clone().setY(pk.position.y+4.6);
+ aim(CA,h1?top.clone().add(new T.Vector3(-3,0,0)):OLD.clone().setY(9),h1);aim(CC,h1?top.clone().add(new T.Vector3(3,0,0)):new T.Vector3(-50,8,12),h1);aim(CB,h3?top:NEW.clone().setY(9),h3);
+ const f=Math.floor(t*240)%2;bcn.material.color.setHex(f?0xffa500:0x553300);lvc.material.color.copy(bcn.material.color);
+ let c=CAPS[0][1];for(const x of CAPS)if(t>=x[0])c=x[1];$('#lCap').innerHTML=c}
+$('#lPlay').onclick=()=>{lPlay=!lPlay;$('#lPlay').textContent=lPlay?'Pause':'Play'};
+$('#lScrub').addEventListener('input',e=>{lt=+e.target.value/1000;lPlay=false;$('#lPlay').textContent='Play';pose(lt)});
+const CAMS={all:[[-6,70,100],[0,2,0]],old:[[-70,30,45],[-38,4,0]],new:[[70,30,45],[40,4,0]]};let camGoal=null;
+$$('#lStage [data-cam]').forEach(b=>b.onclick=()=>{$$('#lStage [data-cam]').forEach(x=>x.setAttribute('aria-pressed',x===b));const c=CAMS[b.dataset.cam];camGoal={p:new T.Vector3(...c[0]),t:new T.Vector3(...c[1])}});
+lC.position.set(...CAMS.all[0]);lO.target.set(...CAMS.all[1]);pose(0);
+
+/* ---- loops ---- */
+let act=slides[cur]&&slides[cur].id;window.addEventListener('slide',e=>{act=e.detail&&e.detail.id});
+function fit(r,c,st,o,f){const w=st.clientWidth,h=st.clientHeight;if(!w||!h)return;const cv=r.domElement;if(cv.width!==Math.floor(w*r.getPixelRatio())||cv.height!==Math.floor(h*r.getPixelRatio())){r.setSize(w,h,false);c.aspect=w/h;c.updateProjectionMatrix();if(!o._fit){o._fit=1;const k=Math.min(2.6,Math.max(1,f/c.aspect));c.position.sub(o.target).multiplyScalar(k).add(o.target);Object.values(CAMS).forEach(v=>{if(o===lO){const p=new T.Vector3(...v[0]),tg=new T.Vector3(...v[1]);p.sub(tg).multiplyScalar(k).add(tg);v[0]=[p.x,p.y,p.z]}})}}}
+let last=performance.now();
+function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;
+ if(act==='s-units'){fit(tR,tC,tSt,tO,1.4);updUnit();tO.update();tR.render(tS,tC)}
+ if(act==='s-lift'){fit(lR,lC,lSt,lO,1.7);if(lPlay){lt=(lt+dt/24)%1;$('#lScrub').value=Math.round(lt*1000);pose(lt)}if(camGoal){lC.position.lerp(camGoal.p,.06);lO.target.lerp(camGoal.t,.06);if(lC.position.distanceTo(camGoal.p)<.5)camGoal=null}lO.update();lR.render(lS,lC)}
+ requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+}
+}
+</script>
+</body></html>
